@@ -1,0 +1,49 @@
+{
+  "vehicleType": "car",
+  "parts": [
+    {
+      "partName": "Body",
+      "styleTypes": [
+        { "styleId": "body-sport", "styleName": "Sport", "price": 32000, "weightKg": 1100, "colors": ["#B00010", "#0B3D91", "#F2F2F2", "#111111", "#6E7378", "#1A1A2E"] },
+        { "styleId": "body-suv", "styleName": "SUV", "price": 41000, "weightKg": 1450, "colors": ["#B00010", "#0B3D91", "#F2F2F2", "#111111", "#6E7378", "#1A1A2E"] }
+      ]
+    },
+    {
+      "partName": "Engine",
+      "styleTypes": [
+        { "styleId": "engine-i4", "styleName": "Inline-4 petrol", "price": 0, "weightKg": 140, "powerHp": 180, "colors": ["#1A1A1A", "#B00010", "#C0C0C0"] },
+        { "styleId": "engine-v6", "styleName": "V6", "price": 6500, "weightKg": 190, "powerHp": 340, "colors": ["#1A1A1A", "#B00010", "#C0C0C0"] },
+        { "styleId": "engine-ev", "styleName": "Electric motor", "price": 9000, "weightKg": 260, "powerHp": 300, "colors": ["#1A1A1A", "#B00010", "#C0C0C0"] }
+      ]
+    },
+    {
+      "partName": "Gearbox",
+      "styleTypes": [
+        { "styleId": "gearbox-manual", "styleName": "6-speed manual", "price": 0, "weightKg": 45, "colors": ["#5A5D62"] },
+        { "styleId": "gearbox-auto", "styleName": "8-speed automatic", "price": 2200, "weightKg": 80, "colors": ["#5A5D62"] }
+      ]
+    },
+    {
+      "partName": "Wheels",
+      "styleTypes": [
+        { "styleId": "wheels-alloy", "styleName": "Alloy", "price": 0, "weightKg": 80, "colors": ["#C0C0C0", "#808080", "#000000"] },
+        { "styleId": "wheels-spoke", "styleName": "Spoke", "price": 1800, "weightKg": 72, "colors": ["#FFD700", "#C0C0C0", "#000000"] }
+      ]
+    },
+    {
+      "partName": "Headlights",
+      "styleTypes": [
+        { "styleId": "headlights-halogen", "styleName": "Halogen", "price": 0, "weightKg": 6, "colors": ["#FFFFFF"] },
+        { "styleId": "headlights-led", "styleName": "LED", "price": 1200, "weightKg": 5, "colors": ["#FFFFFF"] },
+        { "styleId": "headlights-matrix", "styleName": "Matrix LED", "price": 2400, "weightKg": 6, "colors": ["#FFFFFF"] }
+      ]
+    },
+    {
+      "partName": "Front Seats",
+      "styleTypes": [
+        { "styleId": "front-seats-leather", "styleName": "Leather", "price": 1600, "weightKg": 40, "colors": ["#1C1C1C", "#8B4513", "#F5F5DC"] },
+        { "styleId": "front-seats-sport", "styleName": "Sport", "price": 2200, "weightKg": 32, "colors": ["#B00010", "#000000", "#1C1C1C"] }
+      ]
+    }
+  ]
+}

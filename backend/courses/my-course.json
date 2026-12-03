@@ -1,0 +1,30 @@
+{
+  "courseTitle": "Kiro - AI Powered Development Environment",
+  "gameFormat": "antivirus-quest",
+  "topics": [
+    {
+      "topicTitle": "What is Kiro",
+      "topicSummary": "Kiro is an AI powered IDE writing code efficiently"
+    },
+    {
+      "topicTitle": "Kiro Steering Docs",
+      "topicSummary": "Steering files guide Kiro using markdown in kiro folder"
+    },
+    {
+      "topicTitle": "Kiro Specs System",
+      "topicSummary": "Specs define requirements design and tasks for Kiro implementation"
+    },
+    {
+      "topicTitle": "Kiro Agents",
+      "topicSummary": "Agents autonomously complete tasks using tools and reasoning capabilities"
+    },
+    {
+      "topicTitle": "Kiro Hooks",
+      "topicSummary": "Hooks run commands automatically on file save and events"
+    },
+    {
+      "topicTitle": "Kiro MCP Tools",
+      "topicSummary": "MCP connects Kiro to external services databases and APIs"
+    }
+  ]
+}
