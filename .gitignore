@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+# Build outputs
+dist/
+frontend/dist/
+backend/dist/
+# Angular cache
+.angular/
+# Environment files (contain secrets)
+backend/.env
+# OS files
+.DS_Store
+Thumbs.db
+# Logs
+*.log
+npm-debug.log*
+# IDE
+.vscode/
+*.suo
+*.user
+# Test coverage
+coverage/
