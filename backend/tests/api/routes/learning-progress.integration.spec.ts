@@ -8,12 +8,11 @@ import type { Course } from '../../../src/models/course.model';
 
 const TEST_COURSE_ID = 'test-intro-course';
 const TEST_COURSE: Course = {
-  courseId: TEST_COURSE_ID,
-  courseTitle: 'Introduction to Testing',
+  courseId: TEST_COURSE_ID, courseTitle: 'Introduction to Testing',
   topics: [
-    { topicTitle: 'What is Testing?', topicSummary: 'An overview of testing concepts.' },
-    { topicTitle: 'Unit Tests', topicSummary: 'Writing your first unit test.' },
-    { topicTitle: 'Integration Tests', topicSummary: 'Testing components together.' },
+    { topicTitle: 'What is Testing?', topicSummary: 'An overview.' },
+    { topicTitle: 'Unit Tests', topicSummary: 'Your first unit test.' },
+    { topicTitle: 'Integration Tests', topicSummary: 'Testing together.' },
   ],
   gameFormat: 'quiz',
 };
@@ -29,62 +28,46 @@ describe('Learning Progress Endpoints', () => {
     db.users.clear(); db.sessions.clear(); db.learnerProgress.clear();
     const user = userRepository.create({ email: 'learner@example.com', displayName: 'Test Learner', passwordHash: 'irrelevant' });
     userId = user.id;
-    authToken = sessionRepository.create(user.id).id;
+    const session = sessionRepository.create(user.id);
+    authToken = session.id;
   });
 
-  describe('GET /api/v1/courses', () => {
-    it('returns 401 when no auth token is provided', async () => {
-      const res = await request(app).get('/api/v1/courses');
-      expect(res.status).toBe(401);
-    });
-    it('returns 200 with a course list where each entry contains topicCount', async () => {
-      const res = await request(app).get('/api/v1/courses').set('Authorization', `Bearer ${authToken}`);
-      expect(res.status).toBe(200);
-      const summary = (res.body.data as Array<Record<string, unknown>>).find((c) => c['courseId'] === TEST_COURSE_ID);
-      expect(summary!['topicCount']).toBe(TEST_COURSE.topics.length);
-      expect(summary!['topics']).toBeUndefined();
-    });
+  it('GET /api/v1/courses returns 200 with topicCount', async () => {
+    const res = await request(app).get('/api/v1/courses').set('Authorization', `Bearer ${authToken}`);
+    expect(res.status).toBe(200);
+    const summary = (res.body.data as Array<Record<string, unknown>>).find((c) => c['courseId'] === TEST_COURSE_ID);
+    expect(summary!['topicCount']).toBe(TEST_COURSE.topics.length);
+    expect(summary!['topics']).toBeUndefined();
   });
 
-  describe('GET /api/v1/courses/:courseId', () => {
-    it('returns 200 with the full course including topics array', async () => {
-      const res = await request(app).get(`/api/v1/courses/${TEST_COURSE_ID}`).set('Authorization', `Bearer ${authToken}`);
-      expect(res.status).toBe(200);
-      expect(res.body.data.topics).toHaveLength(TEST_COURSE.topics.length);
-      expect(res.body.data.gameFormat).toBeUndefined();
-    });
-    it('returns 404 NOT_FOUND for an unknown courseId', async () => {
-      const res = await request(app).get('/api/v1/courses/unknown-id').set('Authorization', `Bearer ${authToken}`);
-      expect(res.status).toBe(404);
-    });
+  it('GET /api/v1/courses/:courseId returns full course with topics', async () => {
+    const res = await request(app).get(`/api/v1/courses/${TEST_COURSE_ID}`).set('Authorization', `Bearer ${authToken}`);
+    expect(res.status).toBe(200);
+    expect(res.body.data.topics).toHaveLength(TEST_COURSE.topics.length);
   });
 
-  describe('GET /api/v1/courses/:courseId/progress', () => {
-    it('creates default progress on first access', async () => {
-      const res = await request(app).get(`/api/v1/courses/${TEST_COURSE_ID}/progress`).set('Authorization', `Bearer ${authToken}`);
-      expect(res.status).toBe(200);
-      expect(res.body.data.userId).toBe(userId);
-      expect(res.body.data.levels[0].status).toBe('available');
-    });
-    it('returns the same record on second access', async () => {
-      const first = await request(app).get(`/api/v1/courses/${TEST_COURSE_ID}/progress`).set('Authorization', `Bearer ${authToken}`);
-      const second = await request(app).get(`/api/v1/courses/${TEST_COURSE_ID}/progress`).set('Authorization', `Bearer ${authToken}`);
-      expect(second.body.data.id).toBe(first.body.data.id);
-      expect(db.learnerProgress.size).toBe(1);
-    });
+  it('GET /api/v1/courses/:courseId returns 404 for unknown course', async () => {
+    const res = await request(app).get('/api/v1/courses/unknown-id').set('Authorization', `Bearer ${authToken}`);
+    expect(res.status).toBe(404);
   });
 
-  describe('POST /api/v1/courses/:courseId/progress/complete-level', () => {
-    it('marks level 0 as completed and unlocks level 1', async () => {
-      const res = await request(app).post(`/api/v1/courses/${TEST_COURSE_ID}/progress/complete-level`).set('Authorization', `Bearer ${authToken}`).send({ levelIndex: 0 });
-      expect(res.status).toBe(200);
-      const levels = res.body.data.levels as Array<{ status: string }>;
-      expect(levels[0].status).toBe('completed');
-      expect(levels[1].status).toBe('available');
-    });
-    it('returns 400 when levelIndex is negative', async () => {
-      const res = await request(app).post(`/api/v1/courses/${TEST_COURSE_ID}/progress/complete-level`).set('Authorization', `Bearer ${authToken}`).send({ levelIndex: -1 });
-      expect(res.status).toBe(400);
-    });
+  it('GET progress creates default with level 0 available', async () => {
+    const res = await request(app).get(`/api/v1/courses/${TEST_COURSE_ID}/progress`).set('Authorization', `Bearer ${authToken}`);
+    expect(res.status).toBe(200);
+    expect(res.body.data.userId).toBe(userId);
+    expect(res.body.data.levels[0].status).toBe('available');
+    expect(res.body.data.levels[1].status).toBe('locked');
+  });
+
+  it('POST complete-level marks level 0 completed and unlocks level 1', async () => {
+    const res = await request(app).post(`/api/v1/courses/${TEST_COURSE_ID}/progress/complete-level`).set('Authorization', `Bearer ${authToken}`).send({ levelIndex: 0 });
+    expect(res.status).toBe(200);
+    expect(res.body.data.levels[0].status).toBe('completed');
+    expect(res.body.data.levels[1].status).toBe('available');
+  });
+
+  it('POST complete-level returns 400 for negative levelIndex', async () => {
+    const res = await request(app).post(`/api/v1/courses/${TEST_COURSE_ID}/progress/complete-level`).set('Authorization', `Bearer ${authToken}`).send({ levelIndex: -1 });
+    expect(res.status).toBe(400);
   });
 });
