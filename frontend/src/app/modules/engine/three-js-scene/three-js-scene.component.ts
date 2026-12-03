@@ -45,7 +45,7 @@ export class ThreeJsSceneComponent implements AfterViewInit, OnDestroy {
   private lastFrameTime = 0;
   private environmentMap: THREE.Texture | null = null;
   private readonly cameraTarget = new THREE.Vector3();
-  private cameraFlight: { readonly fromPosition: THREE.Vector3; readonly toPosition: THREE.Vector3; readonly fromTarget: THREE.Vector3; readonly toTarget: THREE.Vector3; readonly duration: number; elapsed: number } | null = null;
+  private cameraFlight: { readonly fromPosition: THREE.Vector3; readonly toPosition: THREE.Vector3; readonly fromTarget: THREE.Vector3; readonly toTarget: THREE.Vector3; readonly duration: number; elapsed: number; } | null = null;
   private orbitEnabledBeforeFlight = true;
 
   get threeScene(): THREE.Scene { return this.scene; }
@@ -54,7 +54,12 @@ export class ThreeJsSceneComponent implements AfterViewInit, OnDestroy {
   get canvasElement(): HTMLCanvasElement { return this.canvasRef.nativeElement; }
 
   setOrbitControlsEnabled(enabled: boolean): void { if (this.orbitControls) this.orbitControls.enabled = enabled; }
-  onFrame(callback: FrameCallback): () => void { this.frameCallbacks.add(callback); return () => this.frameCallbacks.delete(callback); }
+
+  onFrame(callback: FrameCallback): () => void {
+    this.frameCallbacks.add(callback);
+    return () => this.frameCallbacks.delete(callback);
+  }
+
   getCameraTarget(): THREE.Vector3 { return this.cameraTarget.clone(); }
 
   flyCameraTo(position: THREE.Vector3, target: THREE.Vector3, duration = 1, minDistance?: number): void {
@@ -75,29 +80,21 @@ export class ThreeJsSceneComponent implements AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
-    this.initRenderer();
-    this.initScene();
+    this.initRenderer(); this.initScene();
     this.sceneService.setScene(this.scene);
-    this.initCamera();
-    this.initLighting();
-    this.applyConfig();
-    this.initOrbitControls();
+    this.initCamera(); this.initLighting(); this.applyConfig(); this.initOrbitControls();
     this.raycastService.initRaycaster(this.scene, this.camera, this.canvasRef.nativeElement);
-    this.startAnimationLoop();
-    this.attachResizeObserver();
-    this.attachPointerListener();
+    this.startAnimationLoop(); this.attachResizeObserver(); this.attachPointerListener();
     this.ready.emit();
   }
 
   ngOnDestroy(): void {
     cancelAnimationFrame(this.animationFrameId);
     this.frameCallbacks.clear();
-    this.environmentMap?.dispose();
-    this.environmentMap = null;
+    this.environmentMap?.dispose(); this.environmentMap = null;
     this.resizeObserver?.disconnect();
     this.canvasRef?.nativeElement?.removeEventListener('pointerup', this.onPointerUp);
-    this.orbitControls?.dispose();
-    this.orbitControls = null;
+    this.orbitControls?.dispose(); this.orbitControls = null;
     this.renderer?.dispose();
     this.scene?.traverse((obj) => {
       if (obj instanceof THREE.Mesh) {
@@ -120,8 +117,7 @@ export class ThreeJsSceneComponent implements AfterViewInit, OnDestroy {
 
   private initCamera(): void {
     const canvas = this.canvasRef.nativeElement;
-    const width = canvas.clientWidth || 300;
-    const height = canvas.clientHeight || 300;
+    const width = canvas.clientWidth || 300; const height = canvas.clientHeight || 300;
     this.camera = new THREE.PerspectiveCamera(this.config?.fov ?? 60, width / height, 0.1, 1000);
     const pos = this.config?.cameraPosition ?? DEFAULT_CAMERA_POSITION;
     this.camera.position.set(pos.x, pos.y, pos.z);
@@ -148,7 +144,8 @@ export class ThreeJsSceneComponent implements AfterViewInit, OnDestroy {
       this.directionalLight.castShadow = true;
       const shadow = this.directionalLight.shadow;
       shadow.mapSize.set(2048, 2048);
-      shadow.camera.left = -6; shadow.camera.right = 6; shadow.camera.top = 6; shadow.camera.bottom = -6;
+      shadow.camera.left = -6; shadow.camera.right = 6;
+      shadow.camera.top = 6; shadow.camera.bottom = -6;
       shadow.camera.far = 40; shadow.bias = -0.0004; shadow.normalBias = 0.02;
     }
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -212,15 +209,16 @@ export class ThreeJsSceneComponent implements AfterViewInit, OnDestroy {
 
   private onResize(): void {
     const canvas = this.canvasRef.nativeElement;
-    const width = canvas.clientWidth;
-    const height = canvas.clientHeight;
+    const width = canvas.clientWidth; const height = canvas.clientHeight;
     if (width === 0 || height === 0) return;
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(width, height, false);
   }
 
-  private attachPointerListener(): void { this.canvasRef.nativeElement.addEventListener('pointerup', this.onPointerUp); }
+  private attachPointerListener(): void {
+    this.canvasRef.nativeElement.addEventListener('pointerup', this.onPointerUp);
+  }
 
   private readonly onPointerUp = (event: PointerEvent): void => {
     if (!this.meshHit.observed) return;
