@@ -1,17 +1,30 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { Title } from '@angular/platform-browser';
+
 import { validatePlatformConfig, type ValidatedPlatformConfig } from '../validate-platform-config';
 
+/**
+ * PlatformConfigService
+ *
+ * Loaded once via APP_INITIALIZER before any route is activated.
+ * Requirements: 1.1, 1.2, 1.5, 1.7, 1.8
+ */
 @Injectable({ providedIn: 'root' })
 export class PlatformConfigService {
   readonly configError = signal<string | null>(null);
+
   private readonly titleService = inject(Title);
   private config: ValidatedPlatformConfig | null = null;
 
   load(): Promise<void> {
     return fetch('/assets/config/platform.config.json')
       .then((response) => {
-        if (!response.ok) throw new Error(`Platform configuration file could not be loaded (HTTP ${response.status}). Ensure "public/assets/config/platform.config.json" exists.`);
+        if (!response.ok) {
+          throw new Error(
+            `Platform configuration file could not be loaded (HTTP ${response.status}). ` +
+              `Ensure "public/assets/config/platform.config.json" exists.`,
+          );
+        }
         return response.json() as Promise<unknown>;
       })
       .then((raw) => { this.validateAndApply(raw); })
