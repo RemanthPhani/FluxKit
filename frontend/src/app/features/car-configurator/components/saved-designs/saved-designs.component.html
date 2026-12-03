@@ -28,7 +28,7 @@
           </div>
           @if (design.id === activeId) {
             <span class="fk-designs__badge">Editing</span>
-            <button type="button" class="btn btn-sm btn-outline-light" (click)="requestOpen(design)" [disabled]="disabled || !hasUnsavedChanges" [attr.aria-label]="'Revert design ' + design.name">Revert</button>
+            <button type="button" class="btn btn-sm btn-outline-light" (click)="requestOpen(design)" [disabled]="disabled || !hasUnsavedChanges" [attr.aria-label]="'Revert design ' + design.name + ' to its saved state'">Revert</button>
           } @else {
             <button type="button" class="btn btn-sm btn-outline-light" (click)="requestOpen(design)" [disabled]="disabled" [attr.aria-label]="'Open design ' + design.name">Open</button>
           }
@@ -44,7 +44,7 @@
       <fk-form-error [errors]="nameErrors" />
       <div class="fk-designs__form-buttons">
         <button type="submit" class="btn btn-sm btn-primary" [disabled]="saving || disabled" aria-label="Save as a new design">@if (saving) { <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span> }Save</button>
-        <button type="button" class="btn btn-sm btn-outline-light" (click)="cancelSaveForm()" aria-label="Cancel saving">Cancel</button>
+        <button type="button" class="btn btn-sm btn-outline-light" (click)="cancelSaveForm()" aria-label="Cancel saving a new design">Cancel</button>
       </div>
     </form>
   } @else {
