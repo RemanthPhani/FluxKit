@@ -11,7 +11,11 @@ export function buildDimensionLines(p: BodyProfile): THREE.Group {
   const x = p.halfWidth(0.5) + 0.45;
   const clearance = p.bottomY(0.5);
 
-  const line = (points: THREE.Vector3[]): void => { const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), material); l.renderOrder = 10; group.add(l); };
+  const line = (points: THREE.Vector3[]): void => {
+    const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), material);
+    l.renderOrder = 10;
+    group.add(l);
+  };
   const tick = 0.08;
 
   line([new THREE.Vector3(x, 0.02, -halfLength), new THREE.Vector3(x, 0.02, halfLength)]);
@@ -37,16 +41,24 @@ export function buildDimensionLines(p: BodyProfile): THREE.Group {
 
 function label(text: string, position: THREE.Vector3): THREE.Object3D {
   if (typeof document === 'undefined') return new THREE.Group();
-  const canvas = document.createElement('canvas'); canvas.width = 512; canvas.height = 96;
+  const canvas = document.createElement('canvas');
+  canvas.width = 512; canvas.height = 96;
   let ctx: CanvasRenderingContext2D | null = null;
   try { ctx = canvas.getContext('2d'); } catch { ctx = null; }
   if (!ctx) return new THREE.Group();
-  ctx.fillStyle = 'rgba(20, 14, 36, 0.82)'; ctx.beginPath(); ctx.roundRect(4, 4, 504, 88, 24); ctx.fill();
+  ctx.fillStyle = 'rgba(20, 14, 36, 0.82)';
+  ctx.beginPath(); ctx.roundRect(4, 4, 504, 88, 24); ctx.fill();
   ctx.strokeStyle = '#9b5cff'; ctx.lineWidth = 4; ctx.stroke();
-  ctx.fillStyle = '#f1eaff'; ctx.font = '600 44px Inter, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 256, 50);
-  const texture = new THREE.CanvasTexture(canvas); texture.colorSpace = THREE.SRGBColorSpace;
+  ctx.fillStyle = '#f1eaff'; ctx.font = '600 44px Inter, system-ui, sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(text, 256, 50);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
   const material = new THREE.SpriteMaterial({ map: texture, depthTest: false, transparent: true });
   material.addEventListener('dispose', () => texture.dispose());
-  const sprite = new THREE.Sprite(material); sprite.scale.set(1.2, 0.225, 1); sprite.position.copy(position); sprite.renderOrder = 11;
+  const sprite = new THREE.Sprite(material);
+  sprite.scale.set(1.2, 0.225, 1);
+  sprite.position.copy(position);
+  sprite.renderOrder = 11;
   return sprite;
 }
