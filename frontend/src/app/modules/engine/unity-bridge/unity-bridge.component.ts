@@ -2,7 +2,7 @@ import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, Input, O
 import type { CreateUnityInstanceFn, UnityBridgeConfig, UnityInstance, UnityInstanceConfig } from './unity-bridge.model';
 import { UnityBridgeService } from './unity-bridge.service';
 
-type UnityWindow = Window & typeof globalThis & { createUnityInstance?: CreateUnityInstanceFn; unityInstance?: UnityInstance };
+type UnityWindow = Window & typeof globalThis & { createUnityInstance?: CreateUnityInstanceFn; unityInstance?: UnityInstance; };
 
 @Component({
   selector: 'fk-unity-bridge',
@@ -14,8 +14,10 @@ type UnityWindow = Window & typeof globalThis & { createUnityInstance?: CreateUn
 })
 export class UnityBridgeComponent implements AfterViewInit, OnDestroy {
   @Input({ required: true }) config!: UnityBridgeConfig;
+
   @ViewChild('unityCanvas', { static: true })
   private readonly canvasRef!: ElementRef<HTMLCanvasElement>;
+
   private loaderScript: HTMLScriptElement | null = null;
   private readonly unityBridgeService = inject(UnityBridgeService);
 
@@ -29,7 +31,7 @@ export class UnityBridgeComponent implements AfterViewInit, OnDestroy {
     const script = document.createElement('script');
     script.src = loaderSrc;
     script.onload = (): void => { this.initializeUnity(buildPath, buildName); };
-    script.onerror = (): void => { console.error(`[UnityBridgeComponent] Failed to load: ${loaderSrc}`); };
+    script.onerror = (): void => { console.error(`[UnityBridgeComponent] Failed to load Unity loader script: ${loaderSrc}`); };
     document.head.appendChild(script);
     this.loaderScript = script;
   }
@@ -38,9 +40,15 @@ export class UnityBridgeComponent implements AfterViewInit, OnDestroy {
     const canvas = this.canvasRef.nativeElement;
     const unityWindow = window as UnityWindow;
     const createFn = unityWindow.createUnityInstance;
-    if (typeof createFn !== 'function') { console.error('[UnityBridgeComponent] createUnityInstance not available.'); return; }
-    const instanceConfig: UnityInstanceConfig = { dataUrl: `${buildPath}/Build/${buildName}.data`, frameworkUrl: `${buildPath}/Build/${buildName}.framework.js`, codeUrl: `${buildPath}/Build/${buildName}.wasm`, streamingAssetsUrl: `${buildPath}/StreamingAssets`, companyName: this.config.companyName, productName: this.config.productName, productVersion: this.config.productVersion };
-    createFn(canvas, instanceConfig).then((instance: UnityInstance) => { unityWindow.unityInstance = instance; }).catch((error: unknown) => { console.error('[UnityBridgeComponent] Unity init failed:', error); });
+    if (typeof createFn !== 'function') { console.error('[UnityBridgeComponent] createUnityInstance is not available.'); return; }
+    const instanceConfig: UnityInstanceConfig = {
+      dataUrl: `${buildPath}/Build/${buildName}.data`,
+      frameworkUrl: `${buildPath}/Build/${buildName}.framework.js`,
+      codeUrl: `${buildPath}/Build/${buildName}.wasm`,
+      streamingAssetsUrl: `${buildPath}/StreamingAssets`,
+      companyName: this.config.companyName, productName: this.config.productName, productVersion: this.config.productVersion,
+    };
+    createFn(canvas, instanceConfig).then((instance: UnityInstance) => { unityWindow.unityInstance = instance; }).catch((error: unknown) => { console.error('[UnityBridgeComponent] Unity instance initialisation failed:', error); });
   }
 
   private cleanup(): void {
