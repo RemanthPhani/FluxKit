@@ -12,41 +12,33 @@ describe('FormErrorComponent', () => {
     component = fixture.componentInstance;
   });
 
-  it('renders nothing when errors is null', () => { fixture.detectChanges(); expect(fixture.nativeElement.querySelector('ul')).toBeNull(); });
-  it('renders nothing when errors is an empty object', () => { component.errors = {}; fixture.detectChanges(); expect(fixture.nativeElement.querySelector('ul')).toBeNull(); });
-
-  it('displays required message', () => {
-    component.errors = { required: true };
-    fixture.detectChanges();
-    expect((fixture.nativeElement.querySelector('li') as HTMLLIElement).textContent?.trim()).toBe('This field is required.');
+  describe('when errors is null or empty', () => {
+    it('renders nothing when errors is null', () => { fixture.detectChanges(); expect(fixture.nativeElement.querySelector('ul')).toBeNull(); });
+    it('renders nothing when errors is empty object', () => { component.errors = {}; fixture.detectChanges(); expect(fixture.nativeElement.querySelector('ul')).toBeNull(); });
   });
 
-  it('displays email message', () => {
-    component.errors = { email: true };
-    fixture.detectChanges();
-    expect((fixture.nativeElement.querySelector('li') as HTMLLIElement).textContent?.trim()).toBe('Please enter a valid email address.');
+  describe('required error', () => {
+    it('displays required message', () => {
+      component.errors = { required: true };
+      fixture.detectChanges();
+      const items = fixture.nativeElement.querySelectorAll('li');
+      expect(items.length).toBe(1);
+      expect(items[0].textContent?.trim()).toBe('This field is required.');
+    });
   });
 
-  it('interpolates requiredLength in minlength message', () => {
-    component.errors = { minlength: { requiredLength: 8, actualLength: 3 } };
-    fixture.detectChanges();
-    expect((fixture.nativeElement.querySelector('li') as HTMLLIElement).textContent?.trim()).toBe('Must be at least 8 characters.');
+  describe('accessibility', () => {
+    beforeEach(() => { component.errors = { required: true }; fixture.detectChanges(); });
+    it('sets role="alert" on the list', () => { expect(fixture.nativeElement.querySelector('ul').getAttribute('role')).toBe('alert'); });
+    it('sets aria-live="polite" on the list', () => { expect(fixture.nativeElement.querySelector('ul').getAttribute('aria-live')).toBe('polite'); });
   });
 
-  it('renders one list item per error key', () => {
-    component.errors = { required: true, email: true } as ValidationErrors;
-    fixture.detectChanges();
-    expect(fixture.nativeElement.querySelectorAll('li').length).toBe(2);
-  });
-
-  it('sets role="alert" on the list', () => {
-    component.errors = { required: true };
-    fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('ul')?.getAttribute('role')).toBe('alert');
-  });
-
-  it('returns empty array from errorMessages when errors is null', () => {
-    component.errors = null;
-    expect(component.errorMessages).toEqual([]);
+  describe('errorMessages getter', () => {
+    it('returns empty array when errors is null', () => { component.errors = null; expect(component.errorMessages).toEqual([]); });
+    it('returns required message', () => { component.errors = { required: true }; expect(component.errorMessages).toEqual(['This field is required.']); });
+    it('returns email message', () => { component.errors = { email: true }; expect(component.errorMessages).toEqual(['Please enter a valid email address.']); });
+    it('returns minlength message', () => { component.errors = { minlength: { requiredLength: 8, actualLength: 2 } }; expect(component.errorMessages).toEqual(['Must be at least 8 characters.']); });
+    it('returns maxlength message', () => { component.errors = { maxlength: { requiredLength: 254, actualLength: 300 } }; expect(component.errorMessages).toEqual(['Cannot exceed 254 characters.']); });
+    it('returns Invalid value for unknown key', () => { component.errors = { myCustomError: true }; expect(component.errorMessages).toEqual(['Invalid value.']); });
   });
 });

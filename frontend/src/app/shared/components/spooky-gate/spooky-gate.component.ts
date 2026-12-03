@@ -1,5 +1,10 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
+/**
+ * SpookyGateComponent
+ *
+ * Full-screen transition overlay with crypt doors, blinking eyes and a message.
+ */
 @Component({
   selector: 'fk-spooky-gate',
   standalone: true,

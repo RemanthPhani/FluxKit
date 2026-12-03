@@ -8,5 +8,8 @@
   color: var(--fk-error-color, #dc3545);
   font-size: 0.875rem;
   line-height: 1.4;
-  & + & { margin-top: 0.125rem; }
+
+  & + & {
+    margin-top: 0.125rem;
+  }
 }

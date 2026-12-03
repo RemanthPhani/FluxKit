@@ -1,0 +1,59 @@
+<div class="fk-sb-sky"></div>
+<div class="fk-sb-stars"></div>
+
+<div class="fk-sb-moon">
+  <div class="fk-sb-moon__crater fk-sb-moon__crater--1"></div>
+  <div class="fk-sb-moon__crater fk-sb-moon__crater--2"></div>
+  <div class="fk-sb-moon__crater fk-sb-moon__crater--3"></div>
+</div>
+<div class="fk-sb-cloud fk-sb-cloud--1"></div>
+<div class="fk-sb-cloud fk-sb-cloud--2"></div>
+
+<div class="fk-sb-lightning"></div>
+
+@for (bat of bats; track bat) {
+  <svg class="fk-sb-bat fk-sb-bat--{{ bat }}" viewBox="0 0 24 12" focusable="false">
+    <path class="fk-sb-bat__wings" d="M0 6C3 2 6 2 8 5 9 3 10 3 11 4L12 2 13 4C14 3 15 3 16 5 18 2 21 2 24 6 21 5 19 6 18 8 16 7 14 8 12 10 10 8 8 7 6 8 5 6 3 5 0 6Z" />
+  </svg>
+}
+
+<svg class="fk-sb-land" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" focusable="false">
+  <path class="fk-sb-land__far" d="M0 320V205Q300 150 620 195T1100 180T1440 195V320Z" />
+  <g class="fk-sb-land__house">
+    <rect x="1040" y="140" width="120" height="70" />
+    <polygon points="1028,142 1100,88 1172,142" />
+    <rect x="1062" y="98" width="12" height="32" />
+    <rect x="1132" y="96" width="40" height="114" />
+    <polygon points="1124,98 1152,38 1180,98" />
+  </g>
+  <g class="fk-sb-land__windows">
+    <rect class="fk-sb-win fk-sb-win--1" x="1058" y="160" width="14" height="18" />
+    <rect class="fk-sb-win fk-sb-win--2" x="1090" y="160" width="14" height="18" />
+    <rect class="fk-sb-win fk-sb-win--3" x="1145" y="118" width="14" height="18" />
+    <circle class="fk-sb-win fk-sb-win--4" cx="1100" cy="124" r="6" />
+  </g>
+  <path class="fk-sb-land__near" d="M0 320V255Q220 222 430 248T860 238T1240 252T1440 242V320Z" />
+  <g class="fk-sb-land__tree">
+    <path stroke-width="14" d="M190 262C186 220 196 196 184 150" />
+    <path stroke-width="7" d="M188 196C168 180 156 172 140 148M140 148C132 138 128 128 130 116" />
+    <path stroke-width="7" d="M186 172C206 152 218 146 236 118M236 118C242 108 254 104 262 96" />
+  </g>
+  <g class="fk-sb-land__graves">
+    <path d="M330 262v-34a15 15 0 0 1 30 0v34z" />
+    <path d="M392 258v-24a11 11 0 0 1 22 0v24z" transform="rotate(-8 403 246)" />
+    <path d="M470 256v-40a18 18 0 0 1 36 0v40z" transform="rotate(5 488 236)" />
+    <rect x="556" y="208" width="7" height="46" />
+    <rect x="544" y="220" width="31" height="7" />
+  </g>
+  <g class="fk-sb-eyes fk-sb-eyes--1"><circle cx="262" cy="282" r="3.2" /><circle cx="276" cy="282" r="3.2" /></g>
+  <g class="fk-sb-eyes fk-sb-eyes--2"><circle cx="1330" cy="276" r="2.6" /><circle cx="1342" cy="276" r="2.6" /></g>
+</svg>
+
+<div class="fk-sb-fog fk-sb-fog--back"></div>
+<div class="fk-sb-fog fk-sb-fog--front"></div>
+
+@for (ember of embers; track ember) {
+  <span class="fk-sb-ember fk-sb-ember--{{ ember }}"></span>
+}
+
+<div class="fk-sb-vignette"></div>

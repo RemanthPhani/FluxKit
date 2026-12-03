@@ -1,0 +1,106 @@
+@use 'sass:list';
+
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+%fk-sb-layer { position: absolute; inset: 0; }
+
+.fk-sb-sky {
+  @extend %fk-sb-layer;
+  background:
+    radial-gradient(ellipse at 78% 18%, rgba(160, 20, 20, 0.35), transparent 45%),
+    radial-gradient(ellipse at 15% 90%, rgba(90, 0, 140, 0.35), transparent 55%),
+    linear-gradient(180deg, #05010a 0%, #12041d 45%, #1d0612 80%, #070207 100%);
+}
+
+.fk-sb-stars {
+  @extend %fk-sb-layer;
+  bottom: 40%;
+  background-image:
+    radial-gradient(1px 1px at 12% 22%, #fff, transparent),
+    radial-gradient(1px 1px at 32% 8%, #ddd, transparent),
+    radial-gradient(1.5px 1.5px at 48% 30%, #fff, transparent),
+    radial-gradient(1px 1px at 63% 12%, #ccc, transparent),
+    radial-gradient(1px 1px at 88% 40%, #fff, transparent);
+  animation: fk-sb-twinkle 4s ease-in-out infinite alternate;
+}
+
+.fk-sb-moon {
+  position: absolute;
+  top: 7%;
+  right: 12%;
+  width: clamp(90px, 14vw, 190px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #ffb59a, #d0402a 55%, #7a1010 100%);
+  box-shadow: 0 0 60px 18px rgba(220, 40, 20, 0.45), 0 0 160px 60px rgba(160, 10, 10, 0.3);
+  animation: fk-sb-pulse 6s ease-in-out infinite;
+
+  &__crater { position: absolute; border-radius: 50%; background: rgba(90, 10, 10, 0.35); }
+  &__crater--1 { width: 22%; height: 22%; top: 28%; left: 52%; }
+  &__crater--2 { width: 14%; height: 14%; top: 60%; left: 30%; }
+  &__crater--3 { width: 10%; height: 10%; top: 40%; left: 22%; }
+}
+
+.fk-sb-cloud { position: absolute; height: 70px; border-radius: 50%; background: rgba(20, 6, 22, 0.85); filter: blur(14px); animation: fk-sb-drift linear infinite; }
+.fk-sb-cloud--1 { top: 12%; width: 380px; animation-duration: 55s; }
+.fk-sb-cloud--2 { top: 22%; width: 260px; animation-duration: 75s; animation-delay: -40s; }
+
+.fk-sb-lightning { @extend %fk-sb-layer; background: radial-gradient(ellipse at 30% 10%, rgba(210, 190, 255, 0.55), transparent 60%); opacity: 0; animation: fk-sb-flash 11s infinite; }
+
+.fk-sb-bat {
+  position: absolute;
+  left: -60px;
+  fill: #000;
+  filter: drop-shadow(0 0 2px rgba(255, 60, 40, 0.4));
+  animation: fk-sb-fly linear infinite;
+
+  &__wings { transform-box: fill-box; transform-origin: center; animation: fk-sb-flap 0.32s ease-in-out infinite alternate; }
+
+  $bats: (1: 14% 42px 13s 0s, 2: 26% 30px 17s -6s, 3: 9% 24px 21s -11s, 4: 34% 36px 15s -3s);
+  @each $i, $b in $bats {
+    &--#{$i} { top: list.nth($b, 1); width: list.nth($b, 2); animation-duration: list.nth($b, 3); animation-delay: list.nth($b, 4); }
+  }
+}
+
+.fk-sb-land { position: absolute; bottom: 0; left: 0; width: 100%; height: 46vh; }
+.fk-sb-land__far { fill: #0d0410; }
+.fk-sb-land__house { fill: #0a030c; }
+.fk-sb-land__near, .fk-sb-land__graves { fill: #030103; }
+.fk-sb-land__tree, .fk-sb-land__fence { fill: none; stroke: #030103; stroke-linecap: round; }
+
+.fk-sb-win { fill: #ffb347; filter: drop-shadow(0 0 6px #ff7a00); animation: fk-sb-candle 3s steps(1) infinite; }
+.fk-sb-win--2 { animation-delay: -1.2s; animation-duration: 4.4s; }
+.fk-sb-win--3 { fill: #c23cff; filter: drop-shadow(0 0 6px #9b00ff); animation-duration: 5s; }
+.fk-sb-win--4 { animation-delay: -2s; }
+
+.fk-sb-eyes { fill: #ff2a1a; filter: drop-shadow(0 0 4px #ff0000); transform-box: fill-box; transform-origin: center; animation: fk-sb-blink 7s infinite; }
+.fk-sb-eyes--2 { fill: #ffd23f; filter: drop-shadow(0 0 4px #ffae00); animation-delay: -3s; animation-duration: 9s; }
+.fk-sb-eyes--3 { animation-delay: -5s; animation-duration: 11s; }
+
+.fk-sb-fog { position: absolute; left: -50%; width: 200%; height: 34vh; background: radial-gradient(ellipse 22% 60% at 15% 70%, rgba(170, 150, 200, 0.22), transparent 70%); filter: blur(8px); animation: fk-sb-fog-roll linear infinite alternate; }
+.fk-sb-fog--back { bottom: 8vh; animation-duration: 38s; opacity: 0.7; }
+.fk-sb-fog--front { bottom: -6vh; animation-duration: 26s; animation-direction: alternate-reverse; }
+
+.fk-sb-ember { position: absolute; bottom: -10px; width: 4px; height: 4px; border-radius: 50%; background: #ff8a3d; box-shadow: 0 0 8px 2px rgba(255, 110, 30, 0.8); animation: fk-sb-rise linear infinite; }
+@for $i from 1 through 8 { .fk-sb-ember--#{$i} { left: #{($i * 11) % 97 + 2}%; animation-duration: #{7 + ($i * 3) % 7}s; animation-delay: -#{$i * 1.3}s; } }
+
+.fk-sb-vignette { @extend %fk-sb-layer; background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.85) 100%); }
+
+@keyframes fk-sb-twinkle { to { opacity: 0.45; } }
+@keyframes fk-sb-pulse { 50% { filter: brightness(1.18); } }
+@keyframes fk-sb-drift { from { left: -420px; } to { left: 110%; } }
+@keyframes fk-sb-flash { 0%, 89%, 92%, 95%, 100% { opacity: 0; } 90%, 93.5% { opacity: 1; } }
+@keyframes fk-sb-fly { 0% { transform: translate(0, 0); } 50% { transform: translate(60vw, 3vh); } 100% { transform: translate(110vw, 2vh); } }
+@keyframes fk-sb-flap { to { transform: scaleY(0.35); } }
+@keyframes fk-sb-candle { 0%, 100% { opacity: 1; } 40% { opacity: 0.55; } 70% { opacity: 0.8; } }
+@keyframes fk-sb-blink { 0%, 40%, 100% { opacity: 0; } 45%, 60%, 80% { opacity: 1; } 62% { transform: scaleY(0.1); } }
+@keyframes fk-sb-fog-roll { to { transform: translateX(25%); } }
+@keyframes fk-sb-rise { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(40px, -90vh); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) { :host * { animation: none !important; } .fk-sb-eyes { opacity: 1; } }

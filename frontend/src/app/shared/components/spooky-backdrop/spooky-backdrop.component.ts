@@ -1,5 +1,11 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
+/**
+ * SpookyBackdropComponent
+ *
+ * Purely decorative, full-viewport haunted-night scene rendered with CSS.
+ * aria-hidden so screen readers skip it.
+ */
 @Component({
   selector: 'fk-spooky-backdrop',
   standalone: true,

@@ -1,5 +1,10 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
+/**
+ * StartupFailureComponent
+ *
+ * Rendered by AppComponent when PlatformConfigService.configError is set.
+ */
 @Component({
   selector: 'fk-startup-failure',
   standalone: true,

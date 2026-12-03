@@ -1,6 +1,12 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { ValidationErrors } from '@angular/forms';
 
+/**
+ * FormErrorComponent
+ *
+ * Renders inline validation error messages for a reactive form control.
+ * Usage: <fk-form-error [errors]="form.get('email')?.errors ?? null" />
+ */
 @Component({
   selector: 'fk-form-error',
   standalone: true,
