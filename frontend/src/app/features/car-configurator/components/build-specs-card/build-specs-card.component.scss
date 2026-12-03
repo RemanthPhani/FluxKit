@@ -1,0 +1,7 @@
+:host { display: block; }
+.fk-specs { background: #1d1a2a; border: 1px solid #3b3354; border-radius: 0.75rem; padding: 0.85rem 1rem; color: #ece6ff; }
+.fk-specs__header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.6rem; }
+.fk-specs__title { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: #b9a8e6; margin: 0; }
+.fk-specs__price { font-size: 1.25rem; font-weight: 700; margin: 0; color: #ffffff; }
+.fk-specs__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem 0.9rem; margin: 0; }
+.fk-specs__item { display: flex; flex-direction: column; dt { font-size: 0.7rem; font-weight: 400; color: #9b8cc7; } dd { font-size: 0.9rem; font-weight: 600; margin: 0; } }

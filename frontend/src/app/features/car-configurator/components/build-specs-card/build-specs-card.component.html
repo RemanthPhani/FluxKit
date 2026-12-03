@@ -1,0 +1,16 @@
+<section class="fk-specs" aria-label="Specs and price">
+  <header class="fk-specs__header">
+    <h3 class="fk-specs__title">Specs &amp; price</h3>
+    <p class="fk-specs__price" aria-live="polite">€{{ specs.priceEur | number: '1.0-0' }}</p>
+  </header>
+  <dl class="fk-specs__grid">
+    <div class="fk-specs__item"><dt>Length</dt><dd>{{ specs.lengthM | number: '1.2-2' }} m</dd></div>
+    <div class="fk-specs__item"><dt>Width</dt><dd>{{ specs.widthM | number: '1.2-2' }} m</dd></div>
+    <div class="fk-specs__item"><dt>Height</dt><dd>{{ specs.heightM | number: '1.2-2' }} m</dd></div>
+    <div class="fk-specs__item"><dt>Wheelbase</dt><dd>{{ specs.wheelbaseM | number: '1.2-2' }} m</dd></div>
+    <div class="fk-specs__item"><dt>Ground clearance</dt><dd>{{ specs.clearanceMm }} mm</dd></div>
+    <div class="fk-specs__item"><dt>Weight</dt><dd>{{ specs.weightKg | number: '1.0-0' }} kg</dd></div>
+    <div class="fk-specs__item"><dt>Power</dt><dd>{{ specs.powerHp }} hp</dd></div>
+    <div class="fk-specs__item"><dt>0–100 km/h</dt><dd>{{ specs.zeroToHundredS | number: '1.1-1' }} s</dd></div>
+  </dl>
+</section>

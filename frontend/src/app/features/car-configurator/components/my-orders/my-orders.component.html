@@ -1,0 +1,32 @@
+<section class="fk-orders" aria-label="My orders">
+  <header class="fk-orders__header">
+    <h3 class="fk-orders__title">My orders</h3>
+    <button type="button" class="btn btn-sm btn-outline-light" (click)="refresh.emit()" [disabled]="loading" aria-label="Refresh my orders">
+      @if (loading) { <span class="spinner-border spinner-border-sm" aria-hidden="true"></span> } @else { Refresh }
+    </button>
+  </header>
+  @if (errorMessage) { <p class="fk-orders__empty" role="alert">{{ errorMessage }}</p> }
+  @else if (!orders.length) { <p class="fk-orders__empty">No orders yet.</p> }
+  @else {
+    <ul class="fk-orders__list">
+      @for (order of orders; track order.id) {
+        <li class="fk-orders__item" [class.fk-orders__item--new]="order.id === highlightId" [class.fk-orders__item--viewing]="order.id === viewingId">
+          <details>
+            <summary class="fk-orders__summary">
+              <span class="fk-orders__id" [title]="order.id">#{{ shortId(order.id) }}</span>
+              <span class="fk-orders__date">{{ order.createdAt | date: 'medium' }}</span>
+              <span class="fk-orders__total">@if (order.totalPriceEur !== undefined) { €{{ order.totalPriceEur | number: '1.0-0' }} }</span>
+            </summary>
+            @if (order.lines?.length) {
+              <ul class="fk-orders__lines">
+                @for (line of order.lines; track line.partName) { <li><span>{{ line.partName }}: {{ line.styleName }}</span><span class="fk-orders__line-price">€{{ line.priceEur | number: '1.0-0' }}</span></li> }
+              </ul>
+              @if (order.powerHp || order.weightKg) { <p class="fk-orders__meta">{{ order.powerHp }} hp · {{ order.weightKg | number: '1.0-0' }} kg</p> }
+            } @else { <p class="fk-orders__meta">No part details stored for this order.</p> }
+            <button type="button" class="btn btn-sm btn-outline-light fk-orders__view" (click)="view.emit(order)" [disabled]="order.id === viewingId" [attr.aria-label]="'View order #' + shortId(order.id) + ' in 3D'">{{ order.id === viewingId ? 'Viewing in 3D' : 'View in 3D' }}</button>
+          </details>
+        </li>
+      }
+    </ul>
+  }
+</section>
