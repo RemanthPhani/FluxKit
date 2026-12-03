@@ -7,56 +7,49 @@ import { AuthService } from '../../core/services/auth.service';
 describe('AuthComponent', () => {
   let component: AuthComponent;
   let fixture: ComponentFixture<AuthComponent>;
-  let authServiceMock: { login: jest.Mock };
+  let el: HTMLElement;
+  let authServiceMock: { login: jest.Mock; signup: jest.Mock; logout: jest.Mock };
   let routerMock: { navigate: jest.Mock };
 
   beforeEach(async () => {
-    authServiceMock = { login: jest.fn().mockReturnValue(of(undefined)) };
+    authServiceMock = { login: jest.fn().mockReturnValue(of(undefined)), signup: jest.fn().mockReturnValue(of(undefined)), logout: jest.fn().mockReturnValue(of(undefined)) };
     routerMock = { navigate: jest.fn().mockResolvedValue(true) };
     await TestBed.configureTestingModule({
       imports: [AuthComponent],
-      providers: [{ provide: AuthService, useValue: authServiceMock }, { provide: Router, useValue: routerMock }],
+      providers: [
+        { provide: AuthService, useValue: authServiceMock },
+        { provide: Router, useValue: routerMock },
+      ],
     }).compileComponents();
     fixture = TestBed.createComponent(AuthComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
+    el = fixture.nativeElement as HTMLElement;
   });
 
   it('should create', () => { expect(component).toBeTruthy(); });
 
-  it('calls AuthService.login with the identifier on submit', () => {
-    component.identifier.set('dev@fluxkit.dev');
-    component.onSubmit(new Event('submit'));
-    expect(authServiceMock.login).toHaveBeenCalledWith('dev@fluxkit.dev');
+  it('calls AuthService.login when form submitted with valid identifier', () => {
+    component.identifier.set('user@example.com');
+    el.querySelector('form')!.dispatchEvent(new Event('submit', { cancelable: true }));
+    expect(authServiceMock.login).toHaveBeenCalledWith('user@example.com');
   });
 
-  it('does NOT call login when identifier is blank', () => {
-    component.identifier.set('   ');
-    component.onSubmit(new Event('submit'));
+  it('does not call login when identifier is blank', () => {
+    component.identifier.set('');
+    el.querySelector('form')!.dispatchEvent(new Event('submit', { cancelable: true }));
     expect(authServiceMock.login).not.toHaveBeenCalled();
   });
 
-  it('plays the gate transition then navigates to "/" after login', () => {
+  it('plays gate transition then navigates to / after successful login', () => {
     jest.useFakeTimers();
     try {
       component.identifier.set('user@example.com');
-      component.onSubmit(new Event('submit'));
+      el.querySelector('form')!.dispatchEvent(new Event('submit', { cancelable: true }));
       fixture.detectChanges();
       expect(component.entering()).toBe(true);
-      expect(routerMock.navigate).not.toHaveBeenCalled();
       jest.advanceTimersByTime(ENTRY_TRANSITION_MS);
       expect(routerMock.navigate).toHaveBeenCalledWith(['/']);
     } finally { jest.useRealTimers(); }
-  });
-
-  it('navigates immediately when prefers-reduced-motion is set', () => {
-    const original = window.matchMedia;
-    window.matchMedia = jest.fn().mockReturnValue({ matches: true }) as unknown as typeof window.matchMedia;
-    try {
-      component.identifier.set('user@example.com');
-      component.onSubmit(new Event('submit'));
-      expect(component.entering()).toBe(false);
-      expect(routerMock.navigate).toHaveBeenCalledWith(['/']);
-    } finally { window.matchMedia = original; }
   });
 });

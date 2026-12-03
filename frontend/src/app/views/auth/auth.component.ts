@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '
 import { Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { timer } from 'rxjs';
-
 import { AuthService } from '../../core/services/auth.service';
 import { SpookyBackdropComponent } from '../../shared/components/spooky-backdrop/spooky-backdrop.component';
 import { SpookyGateComponent } from '../../shared/components/spooky-gate/spooky-gate.component';
