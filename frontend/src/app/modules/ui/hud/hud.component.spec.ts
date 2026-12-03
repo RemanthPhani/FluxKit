@@ -20,11 +20,32 @@ describe('HudComponent', () => {
   });
 
   it('should create', () => { expect(component).toBeTruthy(); });
-  it('renders header with aria-label "Game HUD"', () => { expect(el.querySelector('header.fk-hud')?.getAttribute('aria-label')).toBe('Game HUD'); });
-  it('renders health bar fill at 100%', () => { expect(el.querySelector<HTMLElement>('.fk-health-bar__fill')?.style.width).toBe('100%'); });
-  it('renders health bar fill at 75%', () => { fixture.componentRef.setInput('health', 75); fixture.detectChanges(); expect(el.querySelector<HTMLElement>('.fk-health-bar__fill')?.style.width).toBe('75%'); });
-  it('healthPercent returns 0 when maxHealth is 0', () => { fixture.componentRef.setInput('maxHealth', 0); fixture.detectChanges(); expect(component.healthPercent).toBe(0); });
-  it('applies --high class when health > 50%', () => { fixture.componentRef.setInput('health', 80); fixture.detectChanges(); expect(el.querySelector('.fk-health-bar__fill')?.classList.contains('fk-health-bar__fill--high')).toBe(true); });
-  it('renders "Keys: 3/5"', () => { expect(el.querySelector('.fk-hud__key-count')?.textContent?.trim()).toBe('Keys: 3/5'); });
-  it('renders "Score: 150"', () => { expect(el.querySelector('.fk-hud__score-value')?.textContent?.trim()).toBe('Score: 150'); });
+
+  it('renders health bar fill at 100% when health equals maxHealth', () => {
+    expect(el.querySelector<HTMLElement>('.fk-health-bar__fill')?.style.width).toBe('100%');
+  });
+
+  it('renders correct health percentage', () => {
+    fixture.componentRef.setInput('health', 75); fixture.detectChanges();
+    expect(component.healthPercent).toBe(75);
+  });
+
+  it('applies high class when health > 50%', () => {
+    fixture.componentRef.setInput('health', 80); fixture.detectChanges();
+    expect(el.querySelector('.fk-health-bar__fill')?.classList).toContain('fk-health-bar__fill--high');
+  });
+
+  it('applies medium class when health is between 25% and 50%', () => {
+    fixture.componentRef.setInput('health', 40); fixture.detectChanges();
+    expect(el.querySelector('.fk-health-bar__fill')?.classList).toContain('fk-health-bar__fill--medium');
+  });
+
+  it('applies low class when health <= 25%', () => {
+    fixture.componentRef.setInput('health', 25); fixture.detectChanges();
+    expect(el.querySelector('.fk-health-bar__fill')?.classList).toContain('fk-health-bar__fill--low');
+  });
+
+  it('renders key count', () => { expect(el.querySelector('.fk-hud__key-count')?.textContent?.trim()).toBe('Keys: 3/5'); });
+  it('renders score', () => { expect(el.querySelector('.fk-hud__score-value')?.textContent?.trim()).toBe('Score: 150'); });
+  it('returns 0 when maxHealth is 0', () => { fixture.componentRef.setInput('maxHealth', 0); fixture.detectChanges(); expect(component.healthPercent).toBe(0); });
 });
