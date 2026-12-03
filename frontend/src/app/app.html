@@ -1,0 +1,5 @@
+@if (configError(); as configErrorMessage) {
+  <fk-startup-failure [message]="configErrorMessage" />
+} @else {
+  <router-outlet />
+}
