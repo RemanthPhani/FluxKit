@@ -27,9 +27,7 @@ export const completeLevelHandler = async (req: Request, res: Response, next: Ne
     const course = courseMap.get(courseId);
     if (course === undefined) throw new NotFoundError(`Course "${courseId}" not found.`);
     const progress = await progressService.getOrCreate(userId, courseId, course.topics.length);
-    if (levelIndex >= progress.levels.length) {
-      throw new ValidationError(`levelIndex ${levelIndex} is out of range (max ${progress.levels.length - 1}).`);
-    }
+    if (levelIndex >= progress.levels.length) throw new ValidationError(`levelIndex ${levelIndex} is out of range for this course (max ${progress.levels.length - 1}).`);
     const updatedState = computeProgressAfterCompletion(progress, levelIndex);
     const saved = learnerProgressRepository.update(progress.id, { levels: updatedState.levels, courseCompleted: updatedState.courseCompleted, updatedAt: updatedState.updatedAt });
     if (saved === undefined) throw new AppError('INTERNAL_ERROR', 'Failed to persist progress update.', 500);
