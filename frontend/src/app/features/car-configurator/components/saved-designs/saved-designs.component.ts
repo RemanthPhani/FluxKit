@@ -13,7 +13,14 @@ function notBlank(control: AbstractControl): ValidationErrors | null {
 
 interface PendingConfirm { readonly kind: 'open' | 'delete'; readonly id: string; readonly name: string; }
 
-@Component({ selector: 'fk-saved-designs', standalone: true, imports: [DatePipe, ReactiveFormsModule, FormErrorComponent], templateUrl: './saved-designs.component.html', styleUrls: ['./saved-designs.component.scss'], changeDetection: ChangeDetectionStrategy.OnPush })
+@Component({
+  selector: 'fk-saved-designs',
+  standalone: true,
+  imports: [DatePipe, ReactiveFormsModule, FormErrorComponent],
+  templateUrl: './saved-designs.component.html',
+  styleUrls: ['./saved-designs.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
 export class SavedDesignsComponent {
   @Input() designs: readonly SavedDesign[] = [];
   @Input() activeId: string | null = null;
@@ -22,6 +29,7 @@ export class SavedDesignsComponent {
   @Input() errorMessage: string | null = null;
   @Input() hasUnsavedChanges = false;
   @Input() disabled = false;
+
   @Output() readonly open = new EventEmitter<string>();
   @Output() readonly delete = new EventEmitter<string>();
   @Output() readonly saveAsNew = new EventEmitter<string>();
@@ -38,7 +46,8 @@ export class SavedDesignsComponent {
 
   submitSaveAsNew(): void {
     if (this.nameControl.invalid || this.disabled || this.saving) { this.nameControl.markAsTouched(); return; }
-    this.saveAsNew.emit(this.nameControl.value.trim()); this.cancelSaveForm();
+    this.saveAsNew.emit(this.nameControl.value.trim());
+    this.cancelSaveForm();
   }
 
   requestOpen(design: SavedDesign): void {
@@ -47,9 +56,22 @@ export class SavedDesignsComponent {
     else this.open.emit(design.id);
   }
 
-  requestDelete(design: SavedDesign): void { if (this.disabled) return; this.pending.set({ kind: 'delete', id: design.id, name: design.name }); }
+  requestDelete(design: SavedDesign): void {
+    if (this.disabled) return;
+    this.pending.set({ kind: 'delete', id: design.id, name: design.name });
+  }
 
-  confirmPending(): void { const pending = this.pending(); this.pending.set(null); if (!pending || this.disabled) return; if (pending.kind === 'open') this.open.emit(pending.id); else this.delete.emit(pending.id); }
+  confirmPending(): void {
+    const pending = this.pending();
+    this.pending.set(null);
+    if (!pending || this.disabled) return;
+    if (pending.kind === 'open') this.open.emit(pending.id);
+    else this.delete.emit(pending.id);
+  }
+
   cancelPending(): void { this.pending.set(null); }
-  get nameErrors(): ValidationErrors | null { return this.nameControl.touched ? this.nameControl.errors : null; }
+
+  get nameErrors(): ValidationErrors | null {
+    return this.nameControl.touched ? this.nameControl.errors : null;
+  }
 }
