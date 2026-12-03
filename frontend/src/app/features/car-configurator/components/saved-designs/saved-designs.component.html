@@ -1,0 +1,53 @@
+<section class="fk-designs" aria-label="My saved designs">
+  <header class="fk-designs__header">
+    <h3 class="fk-designs__title">My saved designs</h3>
+    <button type="button" class="btn btn-sm btn-outline-light" (click)="refresh.emit()" [disabled]="loading" aria-label="Refresh my saved designs">
+      @if (loading) { <span class="spinner-border spinner-border-sm" aria-hidden="true"></span> } @else { Refresh }
+    </button>
+  </header>
+  @if (errorMessage) { <p class="fk-designs__empty" role="alert">{{ errorMessage }}</p> }
+  @if (pending(); as p) {
+    <div class="fk-designs__confirm" role="alertdialog" aria-live="assertive">
+      <p class="fk-designs__confirm-text">
+        @if (p.kind === 'delete') { Delete "{{ p.name }}"? }
+        @else if (p.id === activeId) { Discard unsaved changes and go back to the saved "{{ p.name }}"? }
+        @else { Discard unsaved changes and open "{{ p.name }}"? }
+      </p>
+      <button type="button" class="btn btn-sm btn-danger" (click)="confirmPending()" aria-label="Yes, confirm">Yes</button>
+      <button type="button" class="btn btn-sm btn-outline-light" (click)="cancelPending()" aria-label="No, cancel">No</button>
+    </div>
+  }
+  @if (!designs.length) { <p class="fk-designs__empty">No saved designs yet.</p> }
+  @else {
+    <ul class="fk-designs__list">
+      @for (design of designs; track design.id) {
+        <li class="fk-designs__item" [class.fk-designs__item--active]="design.id === activeId">
+          <div class="fk-designs__info">
+            <span class="fk-designs__name">{{ design.name }}</span>
+            <span class="fk-designs__date">{{ design.savedAt | date: 'medium' }}</span>
+          </div>
+          @if (design.id === activeId) {
+            <span class="fk-designs__badge">Editing</span>
+            <button type="button" class="btn btn-sm btn-outline-light" (click)="requestOpen(design)" [disabled]="disabled || !hasUnsavedChanges" [attr.aria-label]="'Revert design ' + design.name">Revert</button>
+          } @else {
+            <button type="button" class="btn btn-sm btn-outline-light" (click)="requestOpen(design)" [disabled]="disabled" [attr.aria-label]="'Open design ' + design.name">Open</button>
+          }
+          <button type="button" class="btn btn-sm btn-outline-danger" (click)="requestDelete(design)" [disabled]="disabled" [attr.aria-label]="'Delete design ' + design.name">Delete</button>
+        </li>
+      }
+    </ul>
+  }
+  @if (formOpen()) {
+    <form class="fk-designs__form" [formGroup]="form" (ngSubmit)="submitSaveAsNew()" aria-label="Save as a new design">
+      <label class="fk-designs__label" for="fk-design-name">Design name</label>
+      <input id="fk-design-name" class="form-control form-control-sm" type="text" [formControl]="nameControl" [attr.maxlength]="MAX_NAME" placeholder="e.g. Red sport build" autocomplete="off" />
+      <fk-form-error [errors]="nameErrors" />
+      <div class="fk-designs__form-buttons">
+        <button type="submit" class="btn btn-sm btn-primary" [disabled]="saving || disabled" aria-label="Save as a new design">@if (saving) { <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span> }Save</button>
+        <button type="button" class="btn btn-sm btn-outline-light" (click)="cancelSaveForm()" aria-label="Cancel saving">Cancel</button>
+      </div>
+    </form>
+  } @else {
+    <button type="button" class="btn btn-sm btn-outline-primary fk-designs__new" (click)="showSaveForm()" [disabled]="disabled" aria-label="Save the current design as a new design">Save as new…</button>
+  }
+</section>
