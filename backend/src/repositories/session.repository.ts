@@ -10,9 +10,7 @@ export interface SessionRepository {
 }
 
 export const sessionRepository: SessionRepository = {
-  findAll(): Session[] {
-    return Array.from(db.sessions.values());
-  },
+  findAll(): Session[] { return Array.from(db.sessions.values()); },
   findById(id: string): Session | undefined {
     const session = db.sessions.get(id);
     if (!session || session.invalidatedAt !== undefined) return undefined;
@@ -30,7 +28,5 @@ export const sessionRepository: SessionRepository = {
     db.sessions.set(id, invalidated);
     return invalidated;
   },
-  delete(id: string): boolean {
-    return db.sessions.delete(id);
-  },
+  delete(id: string): boolean { return db.sessions.delete(id); },
 };

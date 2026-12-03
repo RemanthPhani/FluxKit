@@ -12,12 +12,8 @@ export interface VehicleDesignRepository {
 }
 
 export const vehicleDesignRepository: VehicleDesignRepository = {
-  findAll(): VehicleDesign[] {
-    return Array.from(db.vehicleDesigns.values());
-  },
-  findById(id: string): VehicleDesign | undefined {
-    return db.vehicleDesigns.get(id);
-  },
+  findAll(): VehicleDesign[] { return Array.from(db.vehicleDesigns.values()); },
+  findById(id: string): VehicleDesign | undefined { return db.vehicleDesigns.get(id); },
   findAllByUser(userId: string): VehicleDesign[] {
     return Array.from(db.vehicleDesigns.values())
       .filter((design) => design.userId === userId)
@@ -38,7 +34,5 @@ export const vehicleDesignRepository: VehicleDesignRepository = {
     db.vehicleDesigns.set(id, updated);
     return updated;
   },
-  delete(id: string): boolean {
-    return db.vehicleDesigns.delete(id);
-  },
+  delete(id: string): boolean { return db.vehicleDesigns.delete(id); },
 };

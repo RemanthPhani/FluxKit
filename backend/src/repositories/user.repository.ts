@@ -11,12 +11,8 @@ export interface UserRepository {
 }
 
 export const userRepository: UserRepository = {
-  findAll(): User[] {
-    return Array.from(db.users.values());
-  },
-  findById(id: string): User | undefined {
-    return db.users.get(id);
-  },
+  findAll(): User[] { return Array.from(db.users.values()); },
+  findById(id: string): User | undefined { return db.users.get(id); },
   findByEmail(email: string): User | undefined {
     const normalised = email.toLowerCase();
     for (const user of db.users.values()) {
@@ -36,7 +32,5 @@ export const userRepository: UserRepository = {
     db.users.set(id, updated);
     return updated;
   },
-  delete(id: string): boolean {
-    return db.users.delete(id);
-  },
+  delete(id: string): boolean { return db.users.delete(id); },
 };

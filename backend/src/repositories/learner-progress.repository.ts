@@ -11,12 +11,8 @@ export interface LearnerProgressRepository {
 }
 
 export const learnerProgressRepository: LearnerProgressRepository = {
-  findAll(): LearnerProgress[] {
-    return Array.from(db.learnerProgress.values());
-  },
-  findById(id: string): LearnerProgress | undefined {
-    return db.learnerProgress.get(id);
-  },
+  findAll(): LearnerProgress[] { return Array.from(db.learnerProgress.values()); },
+  findById(id: string): LearnerProgress | undefined { return db.learnerProgress.get(id); },
   findByUserAndCourse(userId: string, courseId: string): LearnerProgress | undefined {
     for (const record of db.learnerProgress.values()) {
       if (record.userId === userId && record.courseId === courseId) return record;
@@ -35,7 +31,5 @@ export const learnerProgressRepository: LearnerProgressRepository = {
     db.learnerProgress.set(id, updated);
     return updated;
   },
-  delete(id: string): boolean {
-    return db.learnerProgress.delete(id);
-  },
+  delete(id: string): boolean { return db.learnerProgress.delete(id); },
 };

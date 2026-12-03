@@ -10,17 +10,11 @@ export interface OrderRepository {
 }
 
 export const orderRepository: OrderRepository = {
-  findAll(): Order[] {
-    return Array.from(db.orders.values());
-  },
-  findById(id: string): Order | undefined {
-    return db.orders.get(id);
-  },
+  findAll(): Order[] { return Array.from(db.orders.values()); },
+  findById(id: string): Order | undefined { return db.orders.get(id); },
   findByUser(userId: string): Order[] {
     const result: Order[] = [];
-    for (const order of db.orders.values()) {
-      if (order.userId === userId) result.push(order);
-    }
+    for (const order of db.orders.values()) { if (order.userId === userId) result.push(order); }
     return result;
   },
   create(data: Omit<Order, 'id'>): Order {
@@ -28,7 +22,5 @@ export const orderRepository: OrderRepository = {
     db.orders.set(newOrder.id, newOrder);
     return newOrder;
   },
-  delete(id: string): boolean {
-    return db.orders.delete(id);
-  },
+  delete(id: string): boolean { return db.orders.delete(id); },
 };
