@@ -1,11 +1,19 @@
+// =============================================================
 // FluxKit — Base SCSS Variables & CSS Custom Properties
+// frontend/src/styles/base/_variables.scss
+//
+// Define global defaults here. Theme files (e.g. halloween.scss)
+// override these at the `.fk-*-theme` selector level.
+// =============================================================
 
-$primary-color:       #0d6efd;
-$background-color:    #ffffff;
-$text-color:          #212529;
-$accent-color:        #6610f2;
-$border-color:        #dee2e6;
+// ── Color defaults (Bootstrap-aligned) ───────────────────────
+$primary-color:       #0d6efd;  // Bootstrap 5 default primary
+$background-color:    #ffffff;  // Default light background
+$text-color:          #212529;  // Default body text
+$accent-color:        #6610f2;  // Default accent / secondary
+$border-color:        #dee2e6;  // Default border
 
+// ── Z-index scale ─────────────────────────────────────────────
 $z-index-base:        0;
 $z-index-dropdown:    1000;
 $z-index-sticky:      1020;
@@ -13,31 +21,42 @@ $z-index-fixed:       1030;
 $z-index-modal:       1050;
 $z-index-popover:     1060;
 $z-index-tooltip:     1070;
-$z-index-hud:         800;
-$z-index-overlay:     900;
+$z-index-hud:         800;    // HUD overlay sits above scene, below modals
+$z-index-overlay:     900;    // Generic overlay (loader, puzzle screens)
 
+// ── Spacing scale (supplement Bootstrap) ─────────────────────
 $spacing-xs:          0.25rem;
 $spacing-sm:          0.5rem;
 $spacing-md:          1rem;
 $spacing-lg:          1.5rem;
 $spacing-xl:          3rem;
 
+// ── Transition defaults ───────────────────────────────────────
 $transition-speed-fast:  0.1s;
 $transition-speed-base:  0.2s;
 $transition-speed-slow:  0.4s;
 $transition-easing:      ease;
 
+// ── CSS custom properties (applied globally at :root) ─────────
+// All component-level overrides reference these vars so theme
+// files only need to redeclare them inside their scope selector.
 :root {
   --fk-primary:         #{$primary-color};
   --fk-bg:              #{$background-color};
   --fk-text:            #{$text-color};
   --fk-accent:          #{$accent-color};
   --fk-border:          #{$border-color};
+
+  // Z-index custom properties (use where JS needs to match SCSS)
   --fk-z-hud:           #{$z-index-hud};
   --fk-z-overlay:       #{$z-index-overlay};
+
+  // Transition shorthands
   --fk-transition-fast: #{$transition-speed-fast} #{$transition-easing};
   --fk-transition-base: #{$transition-speed-base} #{$transition-easing};
   --fk-transition-slow: #{$transition-speed-slow} #{$transition-easing};
+
+  // HUD defaults (overridden per theme)
   --fk-hud-bg:          rgba(0, 0, 0, 0.75);
   --fk-hud-border:      #{$primary-color};
   --fk-hud-text:        #{$text-color};

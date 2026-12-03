@@ -1,7 +1,18 @@
+// =============================================================
 // FluxKit — Global Stylesheet Entry Point
+// frontend/src/styles.scss
+//
+// Import order matters:
+//   1. Base variables & CSS custom properties  (applied at :root)
+//   2. Theme overrides                         (scoped to .fk-*-theme)
+//
+// Component-specific styles live in each component's own .scss
+// file. This file covers only global/cross-cutting concerns.
+// =============================================================
 
 // 1. Base variables and :root custom properties
 @use 'styles/base/variables' as *;
 
-// 2. Halloween theme — scoped to .fk-halloween-theme
+// 2. Halloween theme — scoped to .fk-halloween-theme, never bleeds
+//    into the Vehicle Platform or any non-Halloween context.
 @use 'styles/themes/halloween';
