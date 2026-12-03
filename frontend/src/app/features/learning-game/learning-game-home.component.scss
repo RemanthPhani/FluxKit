@@ -2,6 +2,9 @@
 .fk-home-container { max-width: 1200px; margin-inline: auto; position: relative; z-index: 1; }
 .fk-home-title { font-size: clamp(1.75rem, 4vw, 2.5rem); letter-spacing: 0.05em; color: #e8d5ff; text-shadow: 0 0 24px rgba(180,100,255,.45); }
 .fk-home-loader { display: flex; justify-content: center; align-items: center; min-height: 60vh; }
-.fk-home-error { background-color: rgba(229,57,53,.15); border-color: rgba(229,57,53,.5); color: #f0f0f0; border-radius: .375rem; padding: 1rem 1.25rem; max-width: 600px; margin-inline: auto; margin-block: 4rem; &__icon { margin-inline-end: 0.5rem; } }
-.fk-home-empty { color: var(--fk-text-muted, #a0a0a0); font-size: 1.1rem; margin-block: 4rem; }
-.fk-hl-user-bar { position: fixed; top: 1rem; right: 1.25rem; z-index: 100; display: flex; align-items: center; gap: .6rem; background: rgba(10,5,20,.8); border: 1px solid rgba(180,100,255,.35); border-radius: 10px; padding: .4rem .9rem .4rem .7rem; backdrop-filter: blur(6px); &__name { color: rgba(220,170,255,.9); font-size: .82rem; font-weight: 500; white-space: nowrap; } &__signout { background: transparent; border: 1px solid rgba(255,100,80,.45); color: rgba(255,150,130,.85); border-radius: 6px; padding: .22rem .7rem; font-size: .75rem; cursor: pointer; &:hover { background: rgba(255,80,60,.2); } } }
+.fk-home-error { background-color: rgba(229,57,53,.15); border-color: rgba(229,57,53,.5); color: #f0f0f0; border-radius: .375rem; padding: 1rem 1.25rem; max-width: 600px; margin-inline: auto; margin-block: 4rem; }
+.fk-home-empty { color: var(--fk-text-muted, #a0a0a0); font-size: 1.1rem; margin-block: 4rem; letter-spacing: .03em; }
+.fk-hl-user-bar { position: fixed; top: 1rem; right: 1.25rem; z-index: 100; display: flex; align-items: center; gap: .6rem; background: rgba(10,5,20,.8); border: 1px solid rgba(180,100,255,.35); border-radius: 10px; padding: .4rem .9rem .4rem .7rem; backdrop-filter: blur(6px); }
+.fk-hl-user-bar__name { color: rgba(220,170,255,.9); font-size: .82rem; font-weight: 500; white-space: nowrap; }
+.fk-hl-user-bar__signout { background: transparent; border: 1px solid rgba(255,100,80,.45); color: rgba(255,150,130,.85); border-radius: 6px; padding: .22rem .7rem; font-size: .75rem; cursor: pointer; transition: all .15s; white-space: nowrap; }
+.fk-hl-user-bar__signout:hover { background: rgba(255,80,60,.2); color: #ffb0a0; border-color: rgba(255,100,80,.75); }
