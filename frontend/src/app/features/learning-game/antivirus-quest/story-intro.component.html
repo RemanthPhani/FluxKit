@@ -1,0 +1,13 @@
+<div class="fk-story-intro" role="dialog" aria-modal="true" [attr.aria-label]="'Level ' + displayLevelNumber + ' \u2014 ' + topicTitle">
+  <div class="fk-story-intro__card">
+    <p class="fk-story-intro__level">Level {{ displayLevelNumber }}</p>
+    <h1 class="fk-story-intro__title">{{ topicTitle }}</h1>
+    <div class="fk-story-intro__narrative">
+      <p class="fk-story-intro__narrative-line">A deadly virus has swept through the city, turning everyone into&nbsp;zombies.</p>
+      <p class="fk-story-intro__narrative-line">You are the last scientist who can save humanity. Each level you must collect one ingredient. Complete all levels to assemble the antivirus and end the outbreak.</p>
+    </div>
+    <button class="fk-story-intro__start-btn" type="button" [attr.aria-label]="'Start Level ' + displayLevelNumber" (click)="onStartLevel()">
+      &#9654; Start Level
+    </button>
+  </div>
+</div>

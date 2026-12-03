@@ -1,0 +1,42 @@
+<div class="fk-key-inventory" role="region" aria-label="Key Inventory and Passphrase Builder">
+  <section class="fk-key-inventory__section" aria-labelledby="fk-key-inventory-collected-heading">
+    <h2 id="fk-key-inventory-collected-heading" class="fk-key-inventory__section-title">
+      🗝️ Collected Words
+      <span class="fk-key-inventory__count" aria-label="{{ collectedWords.length }} of {{ totalKeys }} collected">({{ collectedWords.length }} / {{ totalKeys }})</span>
+    </h2>
+    <p class="fk-key-inventory__instructions">Click an available word to add it to the passphrase.</p>
+    <div class="fk-key-inventory__chips" role="list" aria-label="Collected key words">
+      @for (state of collectedWordStates; track $index) {
+        @if (!state.placed) {
+          <button class="fk-key-inventory__chip fk-key-inventory__chip--available" type="button" role="listitem" [attr.aria-label]="'Add ' + state.word + ' to passphrase'" (click)="addWord(state.word)">{{ state.word }}</button>
+        } @else {
+          <div class="fk-key-inventory__chip fk-key-inventory__chip--placed" role="listitem" [attr.aria-label]="state.word + ' \u2014 already placed'">{{ state.word }}<span class="fk-key-inventory__placed-mark" aria-hidden="true">✓</span></div>
+        }
+      }
+      @for (slot of lockedSlots; track slot) {
+        <div class="fk-key-inventory__chip fk-key-inventory__chip--locked" role="listitem" aria-label="Locked key slot"><span aria-hidden="true">🔒</span></div>
+      }
+    </div>
+  </section>
+  <hr class="fk-key-inventory__divider" aria-hidden="true" />
+  <section class="fk-key-inventory__section" aria-labelledby="fk-key-inventory-passphrase-heading">
+    <h2 id="fk-key-inventory-passphrase-heading" class="fk-key-inventory__section-title">
+      🔐 Build Passphrase
+      <span class="fk-key-inventory__count" aria-label="{{ orderedWords().length }} of {{ totalKeys }} arranged">({{ orderedWords().length }} / {{ totalKeys }})</span>
+    </h2>
+    <p class="fk-key-inventory__instructions">Drag words to reorder. Click a word to remove it.</p>
+    @if (orderedWords().length === 0) { <p class="fk-key-inventory__empty" aria-live="polite">No words arranged yet.</p> }
+    <ol class="fk-key-inventory__ordered-list" aria-label="Passphrase word order">
+      @for (word of orderedWords(); track trackByIndex($index)) {
+        <li class="fk-key-inventory__ordered-item" draggable="true" [attr.aria-label]="'Position ' + ($index + 1) + ': ' + word" (dragstart)="onDragStart($index)" (dragover)="onDragOver($event)" (drop)="onDrop($index)" (dragend)="onDragEnd()">
+          <span class="fk-key-inventory__position" aria-hidden="true">{{ $index + 1 }}</span>
+          <button class="fk-key-inventory__ordered-word" type="button" [attr.aria-label]="'Remove ' + word" (click)="removeWord($index)">
+            <span class="fk-key-inventory__drag-handle" aria-hidden="true">⠇</span> {{ word }} <span class="fk-key-inventory__remove-hint" aria-hidden="true">✕</span>
+          </button>
+        </li>
+      }
+    </ol>
+    <button class="fk-key-inventory__submit-btn" type="button" [disabled]="!isSubmitEnabled" [attr.aria-disabled]="!isSubmitEnabled" aria-label="Submit passphrase" (click)="submitPassphrase()">Submit Passphrase</button>
+    @if (!isSubmitEnabled) { <p class="fk-key-inventory__submit-hint" aria-live="polite">Arrange all {{ totalKeys }} words to unlock the submit button.</p> }
+  </section>
+</div>

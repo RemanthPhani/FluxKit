@@ -1,0 +1,9 @@
+<div class="fk-key-puzzle" role="dialog" aria-modal="true" [attr.aria-label]="'Key ' + keyIndex + ' of ' + totalKeys + ' found \u2014 ' + keyWord">
+  <div class="fk-key-puzzle__card">
+    <p class="fk-key-puzzle__badge">Key {{ keyIndex }} of {{ totalKeys }} Found!</p>
+    <div class="fk-key-puzzle__icon" aria-hidden="true">🗝️</div>
+    <p class="fk-key-puzzle__label">Secret Word</p>
+    <p class="fk-key-puzzle__word">{{ keyWord }}</p>
+    <button class="fk-key-puzzle__collect-btn" type="button" [attr.aria-label]="'Collect key word: ' + keyWord" (click)="onCollect()">Collect Key</button>
+  </div>
+</div>

@@ -1,0 +1,9 @@
+:host { display: block; position: absolute; inset: 0; z-index: 300; }
+.fk-key-puzzle { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background-color: rgba(0,0,0,.88); padding: 1rem; overflow-y: auto; }
+.fk-key-puzzle__card { display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 32rem; width: 100%; padding: 2.5rem 2rem; background-color: rgba(26,26,26,.97); border: 1px solid rgba(255,165,0,.5); border-radius: .75rem; gap: 1rem; animation: fk-key-puzzle-enter 0.35s cubic-bezier(0.22,1,0.36,1) both; }
+.fk-key-puzzle__badge { font-family: 'Creepster','Papyrus',fantasy; font-size: 1rem; letter-spacing: .15em; text-transform: uppercase; color: #ffa500; margin: 0; }
+.fk-key-puzzle__icon { font-size: 3rem; line-height: 1; }
+.fk-key-puzzle__label { font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: #888; margin: .5rem 0 0; }
+.fk-key-puzzle__word { font-family: 'Creepster','Papyrus',fantasy; font-size: clamp(2rem,6vw,3.5rem); line-height: 1.1; color: #ffd700; margin: 0; word-break: break-word; }
+.fk-key-puzzle__collect-btn { margin-top: .75rem; padding: .75rem 2.5rem; background-color: #ff6b00; color: #0d0d0d; border: none; border-radius: .375rem; font-family: 'Creepster','Papyrus',fantasy; font-size: 1.1rem; font-weight: 700; cursor: pointer; &:hover { background-color: #ff8c00; } &:focus-visible { outline: 2px solid #fff; outline-offset: 2px; } }
+@keyframes fk-key-puzzle-enter { from { opacity: 0; transform: scale(.88) translateY(1.5rem); } to { opacity: 1; transform: scale(1) translateY(0); } }
