@@ -1,0 +1,17 @@
+<div class="fk-car-part-selector">
+  @for (part of vehicleConfig.parts; track part.partName) {
+    <section class="fk-part-section" aria-label="{{ part.partName }} options">
+      <h3 class="fk-part-title">{{ part.partName }}</h3>
+      <div class="fk-style-list" role="listbox" [attr.aria-label]="part.partName + ' styles'">
+        @for (styleType of part.styleTypes; track styleType.styleId) {
+          <button class="fk-style-item" role="option" [attr.aria-selected]="isStyleSelected(part.partName, styleType.styleId)" [class.fk-style-item--selected]="isStyleSelected(part.partName, styleType.styleId)" [fkDraggable]="buildDragPayload(part, styleType)" (click)="selectStyle(part.partName, styleType.styleId)" type="button" [attr.aria-label]="styleType.styleName + ' style for ' + part.partName">{{ styleType.styleName }}</button>
+        }
+      </div>
+      <div class="fk-color-swatches" role="listbox" [attr.aria-label]="part.partName + ' colors'">
+        @for (color of getColorsForPart(part); track color) {
+          <button class="fk-color-swatch" role="option" type="button" [style.background-color]="color" [attr.aria-selected]="isColorSelected(part.partName, getSelectedStyleId(part.partName), color)" [class.fk-color-swatch--selected]="isColorSelected(part.partName, getSelectedStyleId(part.partName), color)" [attr.aria-label]="color + ' color for ' + part.partName" (click)="selectColor(part.partName, getSelectedStyleId(part.partName), color)"></button>
+        }
+      </div>
+    </section>
+  }
+</div>
