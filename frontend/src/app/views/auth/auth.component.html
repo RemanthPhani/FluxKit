@@ -1,0 +1,29 @@
+<fk-spooky-backdrop />
+
+<main class="fk-auth-page" [class.fk-auth-page--entering]="entering()">
+  <div class="fk-auth-card">
+    <span class="fk-auth-card__web" aria-hidden="true"></span>
+    <header class="fk-auth-header">
+      <h1 class="fk-auth-title">
+        <span class="fk-auth-title__text">FluxKit</span>
+      </h1>
+      <p class="fk-auth-tagline">Abandon hope, all ye who log in&hellip;</p>
+    </header>
+    <form (submit)="onSubmit($event)" novalidate aria-label="Login form">
+      <div class="fk-auth-field">
+        <label for="fk-identifier" class="fk-auth-label">Name or Email</label>
+        <input id="fk-identifier" type="text" class="fk-auth-input" [value]="identifier()" (input)="identifier.set($any($event.target).value)" autocomplete="username" placeholder="Who dares enter?" aria-required="true" />
+      </div>
+      @if (errorMessage()) {
+        <div role="alert" class="fk-auth-alert fk-auth-alert--danger">{{ errorMessage() }}</div>
+      }
+      <button type="submit" class="fk-auth-submit-btn" [disabled]="loading() || entering()">
+        @if (loading()) { <span class="fk-auth-spinner" aria-hidden="true"></span>Summoning&hellip; } @else { Enter the Crypt }
+      </button>
+    </form>
+  </div>
+</main>
+
+@if (entering()) {
+  <fk-spooky-gate message="The crypt awakens&hellip;" />
+}
