@@ -20,9 +20,13 @@ export class AntivirusQuestService {
   }
 
   addScore(points: number): void { this.scoreSignal.update((s) => s + points); }
+
   takeDamage(amount: number): void { this.healthSignal.update((h) => Math.max(0, h - amount)); }
+
   collectKey(): void { this.keyCountSignal.update((k) => Math.min(this.totalKeysSignal(), k + 1)); }
+
   isPlayerDead(): boolean { return this.healthSignal() === 0; }
+
   hasAllKeys(): boolean { return this.keyCountSignal() === this.totalKeysSignal(); }
 
   countKeys(topicSummary: string): number {

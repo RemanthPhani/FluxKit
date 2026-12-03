@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, signal } from '@angular/core';
 
 @Component({
   selector: 'fk-key-puzzle',
@@ -14,5 +14,6 @@ export class KeyPuzzleComponent {
   @Input() keyIndex: number = 1;
   @Input() totalKeys: number = 1;
   @Output() readonly keyCollected = new EventEmitter<string>();
+
   onCollect(): void { this.keyCollected.emit(this.keyWord); }
 }

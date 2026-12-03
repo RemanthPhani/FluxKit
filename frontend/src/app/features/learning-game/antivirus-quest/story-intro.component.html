@@ -6,8 +6,7 @@
       <p class="fk-story-intro__narrative-line">A deadly virus has swept through the city, turning everyone into&nbsp;zombies.</p>
       <p class="fk-story-intro__narrative-line">You are the last scientist who can save humanity. Each level you must collect one ingredient. Complete all levels to assemble the antivirus and end the outbreak.</p>
     </div>
-    <button class="fk-story-intro__start-btn" type="button" [attr.aria-label]="'Start Level ' + displayLevelNumber" (click)="onStartLevel()">
-      &#9654; Start Level
-    </button>
+    @if (topicSummary) { <p class="fk-story-intro__summary">{{ topicSummary }}</p> }
+    <button class="fk-story-intro__start-btn" type="button" [attr.aria-label]="'Start Level ' + displayLevelNumber" (click)="onStartLevel()">&#9654; Start Level</button>
   </div>
 </div>

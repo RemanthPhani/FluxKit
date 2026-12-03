@@ -6,6 +6,10 @@
     } @else {
       <p class="fk-level-complete__subtitle">You collected the ingredient and cleared the level.<br>One step closer to completing the antivirus.</p>
     }
+    <div class="fk-level-complete__score-container" aria-label="Your final score">
+      <span class="fk-level-complete__score-label">Final Score</span>
+      <span class="fk-level-complete__score-value">{{ score }}</span>
+    </div>
     <button class="fk-level-complete__action-btn" type="button" [attr.aria-label]="buttonAriaLabel" (click)="onContinue()">{{ buttonText }}</button>
   </div>
 </div>
