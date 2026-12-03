@@ -1,5 +1,5 @@
 :host { position: absolute; top: 0.75rem; left: 50%; transform: translateX(-50%); z-index: 5; max-width: calc(100% - 1.5rem); }
-.fk-order-preview { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 0.75rem; background: rgba(29,26,42,.92); border: 1px solid #6ee7a8; border-radius: 0.75rem; padding: 0.5rem 0.85rem; color: #ece6ff; }
+.fk-order-preview { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 0.75rem; background: rgba(29,26,42,0.92); border: 1px solid #6ee7a8; border-radius: 0.75rem; padding: 0.5rem 0.85rem; color: #ece6ff; }
 .fk-order-preview__text { margin: 0; font-size: 0.85rem; }
 .fk-order-preview__tag { color: #9b8cc7; }
 .fk-order-preview__buttons { display: flex; gap: 0.4rem; }

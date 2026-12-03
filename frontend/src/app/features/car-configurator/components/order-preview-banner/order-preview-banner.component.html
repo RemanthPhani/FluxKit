@@ -1,5 +1,9 @@
 <div class="fk-order-preview" role="status">
-  <p class="fk-order-preview__text">Viewing order <strong>#{{ shortId }}</strong> @if (createdAt) { · {{ createdAt | date: 'medium' }} } <span class="fk-order-preview__tag">(read-only)</span></p>
+  <p class="fk-order-preview__text">
+    Viewing order <strong>#{{ shortId }}</strong>
+    @if (createdAt) { · {{ createdAt | date: 'medium' }} }
+    <span class="fk-order-preview__tag">(read-only)</span>
+  </p>
   <div class="fk-order-preview__buttons">
     <button type="button" class="btn btn-sm btn-light" (click)="back.emit()" aria-label="Back to my design">Back to my design</button>
     <button type="button" class="btn btn-sm btn-outline-light" (click)="useAsDesign.emit()" aria-label="Use this order as my design">Use as my design</button>

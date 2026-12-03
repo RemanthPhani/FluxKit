@@ -1,6 +1,10 @@
 :host { position: absolute; inset: 0; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; padding: 0.75rem; z-index: 6; }
 .fk-toolbar__top, .fk-toolbar__bottom { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; flex-wrap: wrap; }
 .fk-toolbar__presets { display: flex; flex-direction: column; gap: 0.35rem; align-self: flex-end; margin-top: 0.5rem; margin-bottom: auto; }
-.fk-toolbar__counter { pointer-events: auto; margin: 0; padding: 0.35rem 0.9rem; border-radius: 999px; background: rgba(22,18,34,.85); border: 1px solid #5b4a8a; color: #ece6ff; font-size: 0.9rem; }
+.fk-toolbar__counter { pointer-events: auto; margin: 0; padding: 0.35rem 0.9rem; border-radius: 999px; background: rgba(22,18,34,0.85); border: 1px solid #5b4a8a; color: #ece6ff; font-size: 0.9rem; }
 .fk-toolbar__toggles, .fk-toolbar__group { display: flex; gap: 0.4rem; }
-.fk-toolbar__btn { pointer-events: auto; background: rgba(22,18,34,.85); border: 1px solid #5b4a8a; color: #ece6ff; border-radius: 0.5rem; padding: 0.4rem 0.8rem; font-size: 0.85rem; cursor: pointer; &:hover:not(:disabled), &:focus-visible { border-color: #9b5cff; background: rgba(60,40,100,.9); } &:disabled { opacity: .45; cursor: not-allowed; } &--on { background: #6b3fd1; border-color: #b28cff; } &--small { font-size: 0.75rem; padding: 0.3rem 0.65rem; } }
+.fk-toolbar__btn { pointer-events: auto; background: rgba(22,18,34,0.85); border: 1px solid #5b4a8a; color: #ece6ff; border-radius: 0.5rem; padding: 0.4rem 0.8rem; font-size: 0.85rem; cursor: pointer; }
+.fk-toolbar__btn:hover:not(:disabled), .fk-toolbar__btn:focus-visible { border-color: #9b5cff; background: rgba(60,40,100,0.9); }
+.fk-toolbar__btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.fk-toolbar__btn--on { background: #6b3fd1; border-color: #b28cff; }
+.fk-toolbar__btn--small { font-size: 0.75rem; padding: 0.3rem 0.65rem; }

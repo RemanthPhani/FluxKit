@@ -16,7 +16,7 @@
     <button type="button" class="fk-toolbar__btn" [disabled]="!canUndo" (click)="undo.emit()" aria-label="Undo the last installed part (Ctrl+Z)">Undo</button>
   </div>
   <div class="fk-toolbar__group">
-    <button type="button" class="fk-toolbar__btn" (click)="rotate.emit(-1)" aria-label="Rotate turntable left">◄ Rotate</button>
-    <button type="button" class="fk-toolbar__btn" (click)="rotate.emit(1)" aria-label="Rotate turntable right">Rotate ►</button>
+    <button type="button" class="fk-toolbar__btn" (click)="rotate.emit(-1)" aria-label="Rotate left">&#9664; Rotate</button>
+    <button type="button" class="fk-toolbar__btn" (click)="rotate.emit(1)" aria-label="Rotate right">Rotate &#9654;</button>
   </div>
 </div>
