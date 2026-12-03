@@ -2,9 +2,18 @@
   <h3 class="fk-course-panel__title">{{ course.courseTitle }}</h3>
   <p class="fk-course-panel__meta">{{ course.topicCount }} {{ course.topicCount === 1 ? 'topic' : 'topics' }}</p>
   <div class="fk-course-panel__stats">
-    <span class="fk-course-panel__stat fk-course-panel__stat--completed"><span class="fk-course-panel__stat-value">{{ completedCount }}</span><span class="fk-course-panel__stat-label">completed</span></span>
-    <span class="fk-course-panel__stat fk-course-panel__stat--available"><span class="fk-course-panel__stat-value">{{ availableCount }}</span><span class="fk-course-panel__stat-label">available</span></span>
-    <span class="fk-course-panel__stat fk-course-panel__stat--total"><span class="fk-course-panel__stat-value">{{ totalLevels }}</span><span class="fk-course-panel__stat-label">total</span></span>
+    <span class="fk-course-panel__stat fk-course-panel__stat--completed">
+      <span class="fk-course-panel__stat-value">{{ completedCount }}</span>
+      <span class="fk-course-panel__stat-label">completed</span>
+    </span>
+    <span class="fk-course-panel__stat fk-course-panel__stat--available">
+      <span class="fk-course-panel__stat-value">{{ availableCount }}</span>
+      <span class="fk-course-panel__stat-label">available</span>
+    </span>
+    <span class="fk-course-panel__stat fk-course-panel__stat--total">
+      <span class="fk-course-panel__stat-value">{{ totalLevels }}</span>
+      <span class="fk-course-panel__stat-label">total</span>
+    </span>
   </div>
   <div class="fk-course-panel__progress" role="progressbar" [attr.aria-valuenow]="completionPercentage" aria-valuemin="0" aria-valuemax="100" [attr.aria-label]="completionPercentage + '% complete'">
     <div class="fk-course-panel__progress-bar" [style.width.%]="completionPercentage"></div>
