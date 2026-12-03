@@ -1,0 +1,7 @@
+@if (errorMessages.length > 0) {
+  <ul role="alert" aria-live="polite" class="fk-form-error-list">
+    @for (message of errorMessages; track message) {
+      <li class="fk-form-error-item">{{ message }}</li>
+    }
+  </ul>
+}
