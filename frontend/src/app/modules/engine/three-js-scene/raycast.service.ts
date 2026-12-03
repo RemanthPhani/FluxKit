@@ -11,9 +11,7 @@ export class RaycastService {
   private canvas: HTMLCanvasElement | null = null;
 
   initRaycaster(scene: THREE.Scene, camera: THREE.Camera, canvas: HTMLCanvasElement): void {
-    this.scene = scene;
-    this.camera = camera;
-    this.canvas = canvas;
+    this.scene = scene; this.camera = camera; this.canvas = canvas;
   }
 
   performRaycast(event: PointerEvent): MeshHitEvent | null {
