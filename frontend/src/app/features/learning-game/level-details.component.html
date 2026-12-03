@@ -1,0 +1,43 @@
+<fk-spooky-backdrop />
+<div class="fk-hl-user-bar">
+  <span class="fk-hl-user-bar__name">&#128100; {{ authService.currentUser$()?.displayName || 'Player' }}</span>
+  <button class="fk-hl-user-bar__signout" type="button" (click)="signOut()">Sign Out</button>
+</div>
+<main class="fk-level-details container-fluid py-4 px-4">
+  @if (isLoading()) { <div class="fk-level-details__loader" aria-live="polite" aria-busy="true"><fk-loader message="Loading levels..." /></div> }
+  @else if (errorMessage()) { <div class="alert fk-level-details__error" role="alert" aria-live="assertive"><span aria-hidden="true">&#9888;</span> {{ errorMessage() }}</div> }
+  @else if (course()) {
+    <div class="mb-3"><button type="button" class="fk-level-details__back-btn" (click)="goToCourses()">&#8592; Back to Courses</button></div>
+    <header class="fk-level-details__header mb-4">
+      <h1 class="fk-level-details__title">{{ course()!.courseTitle }}</h1>
+      <p class="fk-level-details__subtitle">{{ course()!.topicCount }} {{ course()!.topicCount === 1 ? 'level' : 'levels' }}</p>
+    </header>
+    @if (courseCompleted) {
+      <div class="fk-level-details__completion-banner" role="status" aria-live="polite">
+        <span aria-hidden="true">&#127881;</span> Course complete! You have finished all levels.
+      </div>
+    }
+    <section aria-label="Course levels">
+      <ol class="fk-level-details__list list-unstyled" aria-label="Level list">
+        @for (topic of course()!.topics; track $index) {
+          @let status = getLevelStatus($index);
+          @let isLocked = status === 'locked';
+          @let isAvailable = status === 'available';
+          @let isCompleted = status === 'completed';
+          <li class="fk-level-details__item">
+            <div class="fk-level-details__chip" [class.fk-level-details__chip--locked]="isLocked" [class.fk-level-details__chip--available]="isAvailable" [class.fk-level-details__chip--completed]="isCompleted">
+              <span class="fk-level-details__level-num" aria-hidden="true">{{ $index + 1 }}</span>
+              <span class="fk-level-details__level-title">{{ topic.topicTitle }}</span>
+              <span class="fk-level-details__status-badge" aria-hidden="true">@if (isLocked) { &#128274; } @else if (isCompleted) { &#9989; } @else { &#9654; }</span>
+              @if (isLocked) {
+                <button type="button" class="btn fk-level-details__btn fk-level-details__btn--locked" disabled aria-disabled="true">Locked</button>
+              } @else {
+                <button type="button" class="btn fk-level-details__btn" [class.fk-level-details__btn--available]="isAvailable" [class.fk-level-details__btn--completed]="isCompleted" [attr.aria-label]="'Launch level ' + ($index + 1) + ': ' + topic.topicTitle" tabindex="0" (click)="activateLevel($index)" (keydown.enter)="activateLevel($index)" (keydown.space)="onChipSpace($event, $index)">{{ isCompleted ? 'Replay' : 'Launch' }}</button>
+              }
+            </div>
+          </li>
+        }
+      </ol>
+    </section>
+  }
+</main>
