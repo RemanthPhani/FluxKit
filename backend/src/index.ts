@@ -1,8 +1,4 @@
-/**
- * FluxKit backend entry point.
- */
 import 'dotenv/config';
-
 import { app } from './app';
 
 import { initVehicleConfig } from './config/vehicle-config-loader';
