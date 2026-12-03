@@ -19,10 +19,12 @@
             </summary>
             @if (order.lines?.length) {
               <ul class="fk-orders__lines">
-                @for (line of order.lines; track line.partName) { <li><span>{{ line.partName }}: {{ line.styleName }}</span><span class="fk-orders__line-price">€{{ line.priceEur | number: '1.0-0' }}</span></li> }
+                @for (line of order.lines; track line.partName) {
+                  <li><span>{{ line.partName }}: {{ line.styleName }}</span><span class="fk-orders__line-price">€{{ line.priceEur | number: '1.0-0' }}</span></li>
+                }
               </ul>
               @if (order.powerHp || order.weightKg) { <p class="fk-orders__meta">{{ order.powerHp }} hp · {{ order.weightKg | number: '1.0-0' }} kg</p> }
-            } @else { <p class="fk-orders__meta">No part details stored for this order.</p> }
+            } @else { <p class="fk-orders__meta">No part details stored.</p> }
             <button type="button" class="btn btn-sm btn-outline-light fk-orders__view" (click)="view.emit(order)" [disabled]="order.id === viewingId" [attr.aria-label]="'View order #' + shortId(order.id) + ' in 3D'">{{ order.id === viewingId ? 'Viewing in 3D' : 'View in 3D' }}</button>
           </details>
         </li>
