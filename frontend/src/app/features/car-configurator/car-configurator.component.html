@@ -1,0 +1,60 @@
+@if (isLoading()) {
+  <fk-spooky-backdrop />
+  <div class="fk-car-configurator__loader-wrap"><fk-loader message="Loading configurator…" /></div>
+} @else {
+  <div class="fk-car-configurator">
+    <section class="fk-car-configurator__scene-panel" aria-label="3D car assembly" #scenePanel>
+      <fk-spooky-backdrop class="fk-car-configurator__backdrop" />
+      <fk-three-js-scene #scene [config]="CAR_VIEWER_SCENE_CONFIG" [enableOrbitControls]="true" sceneLabel="3D car assembly: a bare car on a turntable with 24 parts on glowing pads." (ready)="onSceneReady(scene, scenePanel)" />
+      @if (isBuilding()) { <div class="fk-car-configurator__model-loader" aria-live="polite"><fk-loader message="Building car…" /></div> }
+      @else if (!cinematic()) {
+        <fk-assembly-toolbar [installedCount]="installedCount()" [total]="totalParts" [canUndo]="canUndo()" [dimensionsOn]="dimensionsOn()" [headlightsOn]="headlightsOn()" [headlightsInstalled]="headlightsInstalled()" (hint)="showHint()" (undo)="undo()" (rotate)="rotate($event)" (dimensionsToggled)="toggleDimensions()" (headlightsToggled)="toggleHeadlights()" (cameraPreset)="flyTo($event)" />
+      }
+      @if (previewOrder(); as order) { <fk-order-preview-banner [orderId]="order.id" [createdAt]="order.createdAt" (back)="onBackToDesign()" (useAsDesign)="onUseOrderAsDesign()" /> }
+      @if (hintText()) { <p class="fk-car-configurator__hint" role="status">{{ hintText() }}</p> }
+      @if (completeMessage()) { <p class="fk-car-configurator__complete" role="status">{{ completeMessage() }}@if (cinematic()) { <span class="fk-car-configurator__complete-tip">Press Esc or click to skip.</span> }</p> }
+      @if (hoverInfo(); as hover) { <div class="fk-car-configurator__hover-card" [style.left.px]="hoverLeft" [style.top.px]="hoverTop" aria-hidden="true"><fk-part-details [info]="hover.info" [compact]="true" /></div> }
+      <p class="visually-hidden">Screen reader alternative: choose a part from the "Part" list in the side panel, then use Install or Return to pad.</p>
+    </section>
+    <aside class="fk-car-configurator__sidebar" aria-label="Assembly and configuration">
+      <div class="fk-hl-user-bar">
+        <span class="fk-hl-user-bar__name">&#128100; {{ authService.currentUser$()?.displayName || 'Player' }}</span>
+        <button class="fk-hl-user-bar__signout" type="button" (click)="signOut()">Sign Out</button>
+      </div>
+      @if (specs(); as s) { <fk-build-specs-card [specs]="s" /> }
+      <section class="fk-car-configurator__panel" aria-label="Selected part">
+        <label class="fk-car-configurator__label" for="fk-part-list">Part</label>
+        <select id="fk-part-list" class="form-select form-select-sm fk-car-configurator__select" (change)="onPartListChange($event)">
+          <option value="" [selected]="!selectedId()">Choose a part, or click one in 3D</option>
+          @for (part of partList; track part.id) { <option [value]="part.id" [selected]="selectedId() === part.id">{{ part.name }}</option> }
+        </select>
+        @if (isPreviewing()) { <p class="fk-car-configurator__empty">Read-only order preview.</p> }
+        @else if (selectedInfo(); as info) {
+          <fk-part-details [info]="info" (optionSelected)="onOptionSelected($event)" (colorSelected)="onColorSelected($event)" (openToggled)="toggleOpenSelected()" (installRequested)="installSelected()" (uninstallRequested)="uninstallSelected()" />
+        } @else { <p class="fk-car-configurator__empty">Hover a part to see it; click it to choose options and colours.</p> }
+      </section>
+      <div class="fk-car-configurator__assembly-buttons">
+        <button type="button" class="btn btn-sm btn-outline-light" (click)="assembleAll()" [disabled]="allInstalled()" aria-label="Install every remaining part">Assemble all</button>
+        <button type="button" class="btn btn-sm btn-outline-light" (click)="resetAssembly()" [disabled]="installedCount() === 0" aria-label="Return every part to its pad">Reset assembly</button>
+      </div>
+      <div class="fk-car-configurator__actions">
+        @if (!isPreviewing()) {
+          <p class="fk-car-configurator__save-state" role="status">Editing: <strong>{{ activeDesign()?.name ?? 'New design' }}</strong></p>
+          @if (hasUnsavedChanges()) { <p class="fk-car-configurator__save-state fk-car-configurator__save-state--unsaved" role="status">{{ hasSavedDesign() ? 'Unsaved changes' : 'Not saved yet' }}</p> }
+          @else { <p class="fk-car-configurator__save-state" role="status">All changes saved</p> }
+        }
+        @if (saveConfirmation() && !hasUnsavedChanges()) { <p class="fk-car-configurator__status fk-car-configurator__status--success" role="status">Design saved successfully.</p> }
+        @if (confirmedOrderId()) { <p class="fk-car-configurator__status fk-car-configurator__status--success" role="status">Order placed! Order ID: <strong>{{ confirmedOrderId() }}</strong></p> }
+        @if (errorMessage()) { <p class="fk-car-configurator__status fk-car-configurator__status--error" role="alert">{{ errorMessage() }}</p> }
+        <div class="fk-car-configurator__buttons">
+          <button type="button" class="btn btn-primary fk-car-configurator__btn" (click)="saveDesign()" [disabled]="isSaving() || !currentDesign || isPreviewing()" aria-label="Save vehicle design">@if (isSaving()) { <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Saving… } @else { Save Design }</button>
+          <button type="button" class="btn btn-success fk-car-configurator__btn" (click)="placeOrder()" [disabled]="!allInstalled() || isPlacingOrder() || isPreviewing()" aria-label="Place manufacturing order">@if (isPlacingOrder()) { <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Placing Order… } @else { Review &amp; Order }</button>
+          <button type="button" class="btn btn-outline-secondary fk-car-configurator__btn" (click)="resetToDefaults()" [disabled]="isResetting() || isPreviewing()" aria-label="Reset vehicle design to factory defaults">@if (isResetting()) { <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Resetting… } @else { Reset to Defaults }</button>
+        </div>
+      </div>
+      <fk-saved-designs [designs]="savedDesigns()" [activeId]="activeDesign()?.id ?? null" [loading]="savedDesignsLoading()" [saving]="isSaving()" [errorMessage]="savedDesignsError()" [hasUnsavedChanges]="hasUnsavedChanges()" [disabled]="isPreviewing()" (open)="onOpenDesign($event)" (delete)="onDeleteDesign($event)" (saveAsNew)="onSaveAsNew($event)" (refresh)="loadSavedDesigns()" />
+      <fk-my-orders [orders]="orders()" [loading]="ordersLoading()" [errorMessage]="ordersError()" [highlightId]="confirmedOrderId()" [viewingId]="previewOrder()?.id ?? null" (refresh)="loadOrders()" (view)="onViewOrder($event)" />
+    </aside>
+  </div>
+  <fk-order-review-dialog [open]="reviewOpen()" [lines]="orderSummary()" [specs]="specs()" [unsavedChanges]="hasUnsavedChanges()" [hasSavedDesign]="hasSavedDesign()" [placing]="isPlacingOrder()" [errorMessage]="orderError()" (confirmed)="confirmOrder($event)" (cancelled)="closeReview()" />
+}
