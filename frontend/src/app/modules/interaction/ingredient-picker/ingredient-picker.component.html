@@ -1,10 +1,13 @@
 @if (hasAny() || totalCount > 0) {
   <div class="fk-ingredient-picker" aria-hidden="true">
-    <span class="fk-ingredient-picker__label">&#9879; Antivirus Formula: {{ collectedCount() }}/{{ totalCount }}</span>
+    <span class="fk-ingredient-picker__label">
+      &#9879; Antivirus Formula: {{ collectedCount() }}/{{ totalCount }}
+    </span>
     <div class="fk-ingredient-picker__vials">
       @for (ing of _ingredients(); track ing.index) {
         <button class="fk-ingredient-picker__vial" [class.fk-ingredient-picker__vial--collected]="ing.collected" [class.fk-ingredient-picker__vial--pending]="!ing.collected" [attr.title]="ing.collected ? ing.word : 'Not collected yet'" type="button" (click)="onVialClick(ing)">
-          @if (ing.collected) { <span class="fk-ingredient-picker__word">{{ ing.word }}</span> } @else { <span class="fk-ingredient-picker__unknown">?</span> }
+          @if (ing.collected) { <span class="fk-ingredient-picker__word">{{ ing.word }}</span> }
+          @else { <span class="fk-ingredient-picker__unknown">?</span> }
         </button>
       }
     </div>

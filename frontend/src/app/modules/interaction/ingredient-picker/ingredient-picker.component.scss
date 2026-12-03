@@ -1,7 +1,13 @@
 :host { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%); z-index: 500; pointer-events: auto; user-select: none; max-width: 90vw; }
 .fk-ingredient-picker { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
-.fk-ingredient-picker__label { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(220, 170, 255, 0.75); }
+.fk-ingredient-picker__label { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(220,170,255,0.75); text-shadow: 0 0 8px rgba(160,80,255,0.4); }
 .fk-ingredient-picker__vials { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; max-width: 80vw; }
-.fk-ingredient-picker__vial { height: 32px; min-width: 36px; padding: 0 0.55rem; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.15); background: rgba(0, 0, 0, 0.5); cursor: default; display: flex; align-items: center; &--collected { border-color: rgba(100, 255, 160, 0.65); background: rgba(20, 60, 30, 0.75); cursor: pointer; } &--pending { opacity: 0.6; } }
-.fk-ingredient-picker__word { font-size: 0.65rem; font-weight: 700; color: rgba(140, 255, 180, 0.95); text-transform: uppercase; white-space: nowrap; }
-.fk-ingredient-picker__unknown { font-size: 0.75rem; font-weight: 700; color: rgba(255, 255, 255, 0.25); }
+$vial-h: 32px;
+.fk-ingredient-picker__vial { height: $vial-h; min-width: 36px; padding: 0 0.55rem; border-radius: 20px; border: 1px solid rgba(255,255,255,0.15); background: rgba(0,0,0,0.5); cursor: default; display: flex; align-items: center; justify-content: center; transition: transform 0.12s, box-shadow 0.12s; }
+.fk-ingredient-picker__vial--collected { border-color: rgba(100,255,160,0.65); background: rgba(20,60,30,0.75); cursor: pointer; animation: fk-ip-glow 2.4s ease-in-out infinite; }
+.fk-ingredient-picker__vial--collected:hover { transform: translateY(-2px); box-shadow: 0 0 10px rgba(80,220,130,0.5); }
+.fk-ingredient-picker__vial--pending { border-color: rgba(255,255,255,0.1); background: rgba(10,5,15,0.6); opacity: 0.6; }
+.fk-ingredient-picker__word { font-size: 0.65rem; font-weight: 700; color: rgba(140,255,180,0.95); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+.fk-ingredient-picker__unknown { font-size: 0.75rem; font-weight: 700; color: rgba(255,255,255,0.25); }
+@keyframes fk-ip-glow { 0%, 100% { box-shadow: 0 0 4px rgba(80,220,130,0.2); } 50% { box-shadow: 0 0 10px rgba(80,220,130,0.5); } }
+@media (prefers-reduced-motion: reduce) { :host * { animation: none !important; transition: none !important; } }
