@@ -1,0 +1,7 @@
+// FluxKit — Global Stylesheet Entry Point
+
+// 1. Base variables and :root custom properties
+@use 'styles/base/variables' as *;
+
+// 2. Halloween theme — scoped to .fk-halloween-theme
+@use 'styles/themes/halloween';

@@ -1,0 +1,48 @@
+// FluxKit — Base SCSS Variables & CSS Custom Properties
+
+$primary-color:       #0d6efd;
+$background-color:    #ffffff;
+$text-color:          #212529;
+$accent-color:        #6610f2;
+$border-color:        #dee2e6;
+
+$z-index-base:        0;
+$z-index-dropdown:    1000;
+$z-index-sticky:      1020;
+$z-index-fixed:       1030;
+$z-index-modal:       1050;
+$z-index-popover:     1060;
+$z-index-tooltip:     1070;
+$z-index-hud:         800;
+$z-index-overlay:     900;
+
+$spacing-xs:          0.25rem;
+$spacing-sm:          0.5rem;
+$spacing-md:          1rem;
+$spacing-lg:          1.5rem;
+$spacing-xl:          3rem;
+
+$transition-speed-fast:  0.1s;
+$transition-speed-base:  0.2s;
+$transition-speed-slow:  0.4s;
+$transition-easing:      ease;
+
+:root {
+  --fk-primary:         #{$primary-color};
+  --fk-bg:              #{$background-color};
+  --fk-text:            #{$text-color};
+  --fk-accent:          #{$accent-color};
+  --fk-border:          #{$border-color};
+  --fk-z-hud:           #{$z-index-hud};
+  --fk-z-overlay:       #{$z-index-overlay};
+  --fk-transition-fast: #{$transition-speed-fast} #{$transition-easing};
+  --fk-transition-base: #{$transition-speed-base} #{$transition-easing};
+  --fk-transition-slow: #{$transition-speed-slow} #{$transition-easing};
+  --fk-hud-bg:          rgba(0, 0, 0, 0.75);
+  --fk-hud-border:      #{$primary-color};
+  --fk-hud-text:        #{$text-color};
+  --fk-health-fill:     #dc3545;
+  --fk-health-bg:       rgba(220, 53, 69, 0.2);
+  --fk-key-icon:        #{$primary-color};
+  --fk-score-text:      #{$primary-color};
+}
