@@ -31,25 +31,31 @@ export class LearningGameHomeComponent implements OnInit {
   readonly progressMap = signal<Map<string, LearnerProgress>>(new Map());
 
   ngOnInit(): void {
-    this.service.loadCourses().pipe(
-      takeUntilDestroyed(this.destroyRef),
-      switchMap((courses) => {
-        this.courses.set(courses);
-        if (courses.length === 0) return of([] as LearnerProgress[]);
-        return forkJoin(courses.map((c) => this.service.loadProgress(c.courseId)));
-      }),
-    ).subscribe({
+    this.service.loadCourses().pipe(takeUntilDestroyed(this.destroyRef), switchMap((courses) => {
+      this.courses.set(courses);
+      if (courses.length === 0) return of([] as LearnerProgress[]);
+      return forkJoin(courses.map((c) => this.service.loadProgress(c.courseId)));
+    })).subscribe({
       next: (progressList) => {
         const map = new Map<string, LearnerProgress>();
         progressList.forEach((p) => map.set(p.courseId, p));
         this.progressMap.set(map);
         this.isLoading.set(false);
       },
-      error: () => { this.errorMessage.set('Could not load courses. Please refresh the page and try again.'); this.isLoading.set(false); },
+      error: () => {
+        this.errorMessage.set('Could not load courses. Please refresh the page and try again.');
+        this.isLoading.set(false);
+      },
     });
   }
 
-  getProgress(courseId: string): LearnerProgress | null { return this.progressMap().get(courseId) ?? null; }
+  getProgress(courseId: string): LearnerProgress | null {
+    return this.progressMap().get(courseId) ?? null;
+  }
+
   signOut(): void { this.authService.logout().subscribe({ complete: () => this.router.navigate(['/login']) }); }
-  navigateToCourse(course: Course): void { this.router.navigate(['/courses', course.courseId, 'levels']); }
+
+  navigateToCourse(course: Course): void {
+    this.router.navigate(['/courses', course.courseId, 'levels']);
+  }
 }

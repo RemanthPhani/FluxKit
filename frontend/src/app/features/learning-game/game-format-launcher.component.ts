@@ -38,19 +38,20 @@ export class GameFormatLauncherComponent implements AfterViewInit {
     forkJoin([this.learningGameService.loadCourse(courseId), this.learningGameService.loadProgress(courseId)])
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: ([course, _progress]) => {
+        next: ([course]) => {
           const topic = course.topics[levelIndex];
           if (!topic) {
             this.errorMessage.set(`Level ${levelIndex} does not exist in course "${courseId}".`);
             this.eventBus.on('OnExitLevel').pipe(take(1), takeUntilDestroyed(this.destroyRef)).subscribe(() => { this.router.navigate(['/courses', courseId, 'levels']); });
-            this.isLoading.set(false); return;
+            this.isLoading.set(false);
+            return;
           }
           try {
             const formatType = this.gameFormatSystemService.resolve(topic.gameFormat);
             const componentRef = this.gameHost.createComponent(formatType);
-            const gameFormatInstance = componentRef.instance;
-            gameFormatInstance.initialize(topic.topicTitle, topic.topicSummary, levelIndex);
-            gameFormatInstance.levelComplete$.pipe(take(1), takeUntilDestroyed(this.destroyRef)).subscribe(() => {
+            const instance = componentRef.instance;
+            instance.initialize(topic.topicTitle, topic.topicSummary, levelIndex);
+            instance.levelComplete$.pipe(take(1), takeUntilDestroyed(this.destroyRef)).subscribe(() => {
               this.learningGameService.completeLevel(courseId, levelIndex).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
                 next: () => this.router.navigate(['/courses', courseId, 'levels']),
                 error: () => this.router.navigate(['/courses', courseId, 'levels']),

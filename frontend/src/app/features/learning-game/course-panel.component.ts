@@ -19,8 +19,14 @@ export class CoursePanelComponent {
   get totalLevels(): number { return this.progress?.levels.length ?? this.course.topicCount; }
   get completedCount(): number { return this.progress?.levels.filter((l) => l.status === 'completed').length ?? 0; }
   get availableCount(): number { return this.progress?.levels.filter((l) => l.status === 'available').length ?? 0; }
-  get completionPercentage(): number { const total = this.totalLevels; if (total === 0) return 0; return Math.round((this.completedCount / total) * 100); }
-  get ariaLabel(): string { return `${this.course.courseTitle}: ${this.completedCount} of ${this.totalLevels} levels completed`; }
+  get completionPercentage(): number {
+    const total = this.totalLevels;
+    if (total === 0) return 0;
+    return Math.round((this.completedCount / total) * 100);
+  }
+  get ariaLabel(): string {
+    return `${this.course.courseTitle}: ${this.completedCount} of ${this.totalLevels} levels completed`;
+  }
 
   @HostListener('keydown.space', ['$event'])
   onSpaceKey(event: Event): void { event.preventDefault(); this.activate(); }

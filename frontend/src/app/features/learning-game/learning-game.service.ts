@@ -4,11 +4,7 @@ import { Observable, map } from 'rxjs';
 import type { Course, Topic } from '../../shared/models/course.model';
 import type { LearnerProgress } from '../../shared/models/learner-progress.model';
 
-interface CourseSummaryApiResponse {
-  readonly courseId: string;
-  readonly courseTitle: string;
-  readonly topicCount: number;
-}
+interface CourseSummaryApiResponse { readonly courseId: string; readonly courseTitle: string; readonly topicCount: number; }
 
 @Injectable({ providedIn: 'root' })
 export class LearningGameService {
