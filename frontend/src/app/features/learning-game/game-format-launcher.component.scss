@@ -1,0 +1,5 @@
+:host { display: block; height: 100vh; width: 100%; }
+.fk-game-format-launcher { position: relative; display: flex; flex-direction: column; height: 100vh; width: 100%; overflow: hidden; }
+.fk-game-format-launcher__error { display: flex; align-items: center; justify-content: center; height: 100vh; padding: 2rem; text-align: center; }
+.fk-game-format-launcher__error-text { color: var(--fk-color-error, #d32f2f); font-size: 1.125rem; }
+.fk-game-format-launcher__host { flex: 1; position: relative; width: 100%; min-height: calc(100vh - 0px); }

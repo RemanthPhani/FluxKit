@@ -1,0 +1,11 @@
+<main class="fk-game-format-launcher" aria-label="Game level">
+  @if (isLoading()) { <fk-loader message="Loading level..." /> }
+  @if (errorMessage(); as error) {
+    <div class="fk-game-format-launcher__error" role="alert">
+      <p class="fk-game-format-launcher__error-text">{{ error }}</p>
+    </div>
+  }
+  <div class="fk-game-format-launcher__host">
+    <ng-template #gameHost></ng-template>
+  </div>
+</main>
