@@ -6,12 +6,12 @@ import type { Order, OrderLine } from '../models/order.model';
 import type { PartSelection } from '../models/vehicle-design.model';
 
 function priceLines(parts: readonly PartSelection[]): { lines: OrderLine[]; totalPriceEur: number; weightKg: number; powerHp: number } {
-  if (!vehicleConfig) throw new Error('vehicleConfig not initialised.');
+  if (!vehicleConfig) throw new Error('vehicleConfig has not been initialised.');
   const lines: OrderLine[] = [];
   let totalPriceEur = 0, weightKg = 0, powerHp = 0;
   for (const selection of parts) {
     const style = vehicleConfig.parts.find((p) => p.partName === selection.partName)?.styleTypes.find((s) => s.styleId === selection.styleId);
-    if (!style) throw new ValidationError(`Option no longer available: "${selection.partName}" / "${selection.styleId}". Please save your design again.`);
+    if (!style) throw new ValidationError(`Your saved design has an option that is no longer available ("${selection.partName}" / "${selection.styleId}"). Please save your design again.`);
     const priceEur = style.price ?? 0;
     lines.push({ partName: selection.partName, styleId: selection.styleId, styleName: style.styleName, color: selection.color, priceEur });
     totalPriceEur += priceEur;
@@ -27,12 +27,8 @@ export const orderService = {
     if (!design.id) throw new ValidationError('Save your design before placing an order.');
     const designSnapshot = design.parts.map((p) => ({ ...p }));
     const priced = priceLines(designSnapshot);
-    const createdAt = new Date().toISOString();
-    try {
-      return orderRepository.create({ userId, designSnapshot, ...priced, createdAt });
-    } catch {
-      throw new AppError('ORDER_CREATE_FAILED', 'Failed to create the order. Please try again.', 500);
-    }
+    try { return orderRepository.create({ userId, designSnapshot, ...priced, createdAt: new Date().toISOString() }); }
+    catch { throw new AppError('ORDER_CREATE_FAILED', 'Failed to create the order. Please try again.', 500); }
   },
   async listOrders(userId: string): Promise<Order[]> {
     return orderRepository.findByUser(userId).sort((a, b) => b.createdAt.localeCompare(a.createdAt));

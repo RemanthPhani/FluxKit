@@ -13,7 +13,7 @@ export const progressService = {
   async getOrCreate(userId: string, courseId: string, topicCount: number): Promise<LearnerProgress> {
     const existing = learnerProgressRepository.findByUserAndCourse(userId, courseId);
     if (existing) return existing;
-    const levels: LevelProgress[] = Array.from({ length: topicCount }, (_, i) => ({ levelIndex: i, status: i === 0 ? 'available' : 'locked' }));
+    const levels: LevelProgress[] = Array.from({ length: topicCount }, (_, i) => ({ levelIndex: i, status: i === 0 ? 'available' : 'locked' as 'available' | 'locked' }));
     const now = new Date().toISOString();
     return learnerProgressRepository.create({ userId, courseId, levels, courseCompleted: false, createdAt: now, updatedAt: now });
   },
