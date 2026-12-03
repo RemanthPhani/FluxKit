@@ -3,16 +3,27 @@
   <span class="fk-hl-user-bar__name">&#128100; {{ authService.currentUser$()?.displayName || 'Player' }}</span>
   <button class="fk-hl-user-bar__signout" type="button" (click)="signOut()">Sign Out</button>
 </div>
+
 <main class="fk-home-container container-fluid py-4 px-4">
-  @if (isLoading()) { <div class="fk-home-loader" aria-live="polite" aria-busy="true"><fk-loader message="Loading courses…" /></div> }
-  @else if (errorMessage()) { <div class="alert fk-home-error" role="alert" aria-live="assertive"><span class="fk-home-error__icon" aria-hidden="true">⚠</span> {{ errorMessage() }}</div> }
-  @else if (courses().length === 0) { <p class="fk-home-empty text-center" aria-live="polite">No courses are currently available.</p> }
+  @if (isLoading()) {
+    <div class="fk-home-loader" aria-live="polite" aria-busy="true"><fk-loader message="Loading courses…" /></div>
+  }
+  @else if (errorMessage()) {
+    <div class="alert fk-home-error" role="alert" aria-live="assertive">
+      <span class="fk-home-error__icon" aria-hidden="true">⚠</span> {{ errorMessage() }}
+    </div>
+  }
+  @else if (courses().length === 0) {
+    <p class="fk-home-empty text-center" aria-live="polite">No courses are currently available.</p>
+  }
   @else {
     <section aria-label="Available courses">
       <h1 class="fk-home-title text-center mb-4">Choose Your Course</h1>
       <div class="row g-4 justify-content-center">
         @for (course of courses(); track course.courseId) {
-          <div class="col-12 col-sm-6 col-md-4"><fk-course-panel [course]="course" [progress]="getProgress(course.courseId)" (panelActivated)="navigateToCourse($event)" /></div>
+          <div class="col-12 col-sm-6 col-md-4">
+            <fk-course-panel [course]="course" [progress]="getProgress(course.courseId)" (panelActivated)="navigateToCourse($event)" />
+          </div>
         }
       </div>
     </section>
