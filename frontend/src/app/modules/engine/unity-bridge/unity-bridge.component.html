@@ -1,0 +1,7 @@
+<canvas
+  [id]="config.canvasId"
+  #unityCanvas
+  class="fk-unity-canvas"
+  [attr.aria-describedby]="config.canvasId + '-desc'"
+></canvas>
+<span [id]="config.canvasId + '-desc'" class="sr-only">{{ config.sceneDescription }}</span>
