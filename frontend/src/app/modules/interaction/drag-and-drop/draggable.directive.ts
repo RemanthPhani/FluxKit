@@ -2,12 +2,16 @@ import { Directive, EventEmitter, HostBinding, HostListener, Input, Output, inje
 import { DragAndDropService } from './drag-and-drop.service';
 import type { DragPayload } from './drag-and-drop.model';
 
-@Directive({ selector: '[fkDraggable]', standalone: true })
+@Directive({
+  selector: '[fkDraggable]',
+  standalone: true,
+})
 export class DraggableDirective {
   @Input({ required: true }) fkDraggable!: DragPayload;
   @Output() readonly dragStart = new EventEmitter<DragPayload>();
   @HostBinding('style.touchAction') readonly touchAction = 'none';
   @HostBinding('style.cursor') readonly cursor = 'grab';
+
   private readonly dragAndDropService = inject(DragAndDropService);
 
   @HostListener('pointerdown', ['$event'])

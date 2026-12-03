@@ -5,20 +5,29 @@ import type { DragPayload } from './drag-and-drop.model';
 
 const HIGHLIGHT_CLASS = 'fk-drop-zone--highlighted';
 
-@Directive({ selector: '[fkDropZone]', standalone: true })
+@Directive({
+  selector: '[fkDropZone]',
+  standalone: true,
+})
 export class DropZoneDirective implements OnInit {
   @Input({ required: true }) fkDropZoneType!: string;
   @Output() readonly dropped = new EventEmitter<DragPayload>();
+
   private readonly dragAndDropService = inject(DragAndDropService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly renderer = inject(Renderer2);
   private readonly elementRef = inject(ElementRef);
 
   ngOnInit(): void {
-    this.dragAndDropService.highlightedPartName$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((partName) => {
-      if (partName === this.fkDropZoneType) this.renderer.addClass(this.elementRef.nativeElement, HIGHLIGHT_CLASS);
-      else this.renderer.removeClass(this.elementRef.nativeElement, HIGHLIGHT_CLASS);
-    });
+    this.dragAndDropService.highlightedPartName$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((partName) => {
+        if (partName === this.fkDropZoneType) {
+          this.renderer.addClass(this.elementRef.nativeElement, HIGHLIGHT_CLASS);
+        } else {
+          this.renderer.removeClass(this.elementRef.nativeElement, HIGHLIGHT_CLASS);
+        }
+      });
   }
 
   @HostListener('pointerup', ['$event'])
