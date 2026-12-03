@@ -1,0 +1,22 @@
+<div class="fk-toolbar__top">
+  <p class="fk-toolbar__counter" aria-live="polite">Installed <strong>{{ installedCount }}</strong> / {{ total }}</p>
+  <div class="fk-toolbar__toggles">
+    <button type="button" class="fk-toolbar__btn" [class.fk-toolbar__btn--on]="dimensionsOn" [attr.aria-pressed]="dimensionsOn" (click)="dimensionsToggled.emit()" aria-label="Show dimension lines">Dimensions</button>
+    <button type="button" class="fk-toolbar__btn" [class.fk-toolbar__btn--on]="headlightsOn" [attr.aria-pressed]="headlightsOn" [disabled]="!headlightsInstalled" (click)="headlightsToggled.emit()" aria-label="Switch headlights on or off">Headlights</button>
+  </div>
+</div>
+<nav class="fk-toolbar__presets" aria-label="Camera views">
+  @for (p of presets; track p.preset) {
+    <button type="button" class="fk-toolbar__btn fk-toolbar__btn--small" (click)="cameraPreset.emit(p.preset)" [attr.aria-label]="p.label + ' view'">{{ p.label }}</button>
+  }
+</nav>
+<div class="fk-toolbar__bottom">
+  <div class="fk-toolbar__group">
+    <button type="button" class="fk-toolbar__btn" (click)="hint.emit()" aria-label="Show a hint (H)">Hint</button>
+    <button type="button" class="fk-toolbar__btn" [disabled]="!canUndo" (click)="undo.emit()" aria-label="Undo the last installed part (Ctrl+Z)">Undo</button>
+  </div>
+  <div class="fk-toolbar__group">
+    <button type="button" class="fk-toolbar__btn" (click)="rotate.emit(-1)" aria-label="Rotate turntable left">◄ Rotate</button>
+    <button type="button" class="fk-toolbar__btn" (click)="rotate.emit(1)" aria-label="Rotate turntable right">Rotate ►</button>
+  </div>
+</div>

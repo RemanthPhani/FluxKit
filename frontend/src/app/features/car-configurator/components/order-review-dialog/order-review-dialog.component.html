@@ -1,0 +1,38 @@
+<dialog #dialog class="fk-order-review" aria-labelledby="fk-order-review-title" (cancel)="onCancel($event)">
+  <header class="fk-order-review__header">
+    <h2 id="fk-order-review-title" class="fk-order-review__title">Review your order</h2>
+    <button type="button" class="btn-close btn-close-white" (click)="cancelled.emit()" [disabled]="placing" aria-label="Close order review"></button>
+  </header>
+  @if (unsavedChanges) {
+    <p class="fk-order-review__warning" role="alert">
+      @if (hasSavedDesign) { You have unsaved changes. The order uses your saved design, so save first to order what you see. }
+      @else { This design has not been saved yet. It will be saved, then ordered. }
+    </p>
+  }
+  <table class="fk-order-review__table">
+    <caption class="visually-hidden">Configured parts</caption>
+    <thead><tr><th scope="col">Part</th><th scope="col">Option</th><th scope="col">Colour</th><th scope="col" class="fk-order-review__price">Price</th></tr></thead>
+    <tbody>
+      @for (line of lines; track line.partName) {
+        <tr>
+          <th scope="row">{{ line.partName }}</th>
+          <td>{{ line.styleName }}</td>
+          <td>@if (line.showColor) { <span class="fk-order-review__swatch" [style.background-color]="line.color" [attr.aria-label]="'Colour ' + line.color" role="img"></span> } @else { <span aria-label="Standard finish">—</span> }</td>
+          <td class="fk-order-review__price">€{{ line.priceEur | number: '1.0-0' }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot><tr><th scope="row" colspan="3">Total</th><td class="fk-order-review__price fk-order-review__total">€{{ total | number: '1.0-0' }}</td></tr></tfoot>
+  </table>
+  @if (specs) { <fk-build-specs-card [specs]="specs" /> }
+  @if (errorMessage) { <p class="fk-order-review__error" role="alert">{{ errorMessage }}</p> }
+  <footer class="fk-order-review__footer">
+    <button type="button" class="btn btn-outline-light" (click)="cancelled.emit()" [disabled]="placing">Cancel</button>
+    @if (unsavedChanges) {
+      @if (hasSavedDesign) { <button type="button" class="btn btn-outline-light" (click)="confirmed.emit({ saveFirst: false })" [disabled]="placing" aria-label="Place order with the last saved design">Order saved version</button> }
+      <button type="button" class="btn btn-success" (click)="confirmed.emit({ saveFirst: true })" [disabled]="placing" aria-label="Save design and place order">@if (placing) { <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span> }Save and place order</button>
+    } @else {
+      <button type="button" class="btn btn-success" (click)="confirmed.emit({ saveFirst: false })" [disabled]="placing" aria-label="Place order">@if (placing) { <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span> }Place order</button>
+    }
+  </footer>
+</dialog>

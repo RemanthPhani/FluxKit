@@ -1,0 +1,41 @@
+<article class="fk-part-details" [class.fk-part-details--compact]="compact" [attr.aria-label]="info.name + ' details'">
+  <header class="fk-part-details__header">
+    <h3 class="fk-part-details__name">{{ info.name }}</h3>
+    @if (info.status) { <span class="fk-part-details__status" [class.fk-part-details__status--installed]="info.installed">{{ info.status }}</span> }
+  </header>
+  @if (!compact) { <p class="fk-part-details__description">{{ info.description }}</p> }
+  @if (info.options.length) {
+    <section class="fk-part-details__group" aria-label="Options">
+      <h4 class="fk-part-details__label">Option</h4>
+      @if (compact) { <p class="fk-part-details__value">{{ selectedOptionName }}</p> } @else {
+        <div class="fk-part-details__options" role="radiogroup" [attr.aria-label]="info.name + ' option'">
+          @for (option of info.options; track option.styleId) {
+            <button type="button" class="fk-part-details__option" role="radio" [class.fk-part-details__option--selected]="option.selected" [attr.aria-checked]="option.selected" [attr.aria-label]="option.name" (click)="selectOption(option.styleId)">{{ option.name }}</button>
+          }
+        </div>
+      }
+    </section>
+  }
+  @if (info.colors.length) {
+    <section class="fk-part-details__group" aria-label="Colours">
+      <h4 class="fk-part-details__label">{{ info.colorLabel }}</h4>
+      <div class="fk-part-details__swatches" role="radiogroup" [attr.aria-label]="info.colorLabel">
+        @for (color of info.colors; track color.value) {
+          @if (compact) { <span class="fk-part-details__swatch" [class.fk-part-details__swatch--selected]="color.selected" [style.background-color]="color.value" aria-hidden="true"></span> }
+          @else { <button type="button" class="fk-part-details__swatch" role="radio" [class.fk-part-details__swatch--selected]="color.selected" [style.background-color]="color.value" [attr.aria-checked]="color.selected" [attr.aria-label]="'Colour ' + color.value" (click)="selectColor(color.value)"></button> }
+        }
+      </div>
+    </section>
+  }
+  @if (compact && info.partId) { <p class="fk-part-details__tip">Click to choose options</p> }
+  @if (!compact && info.partId) {
+    <div class="fk-part-details__actions">
+      @if (info.installed) {
+        @if (info.openable) { <button type="button" class="btn btn-sm btn-outline-light" (click)="openToggled.emit()" [attr.aria-label]="(info.open ? 'Close ' : 'Open ') + info.name">{{ info.open ? 'Close' : 'Open' }}</button> }
+        <button type="button" class="btn btn-sm btn-outline-light" (click)="uninstallRequested.emit()" [attr.aria-label]="'Return ' + info.name + ' to its pad'">Return to pad</button>
+      } @else {
+        <button type="button" class="btn btn-sm fk-part-details__install" (click)="installRequested.emit()" [attr.aria-label]="'Install ' + info.name">Install</button>
+      }
+    </div>
+  }
+</article>

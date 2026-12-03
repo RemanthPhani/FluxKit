@@ -1,0 +1,13 @@
+:host { display: block; }
+.fk-part-details { color: #ece6ff; display: flex; flex-direction: column; gap: 0.6rem; &--compact { gap: 0.35rem; } }
+.fk-part-details__name { font-size: 1rem; font-weight: 600; margin: 0; }
+.fk-part-details__status { font-size: 0.75rem; color: #b9a8e6; &--installed { color: #6ee7a8; } }
+.fk-part-details__description, .fk-part-details__tip, .fk-part-details__value { font-size: 0.8rem; margin: 0; color: #cfc6ea; }
+.fk-part-details__tip { color: #9b8cc7; font-style: italic; }
+.fk-part-details__label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: #9b8cc7; margin: 0 0 0.3rem; }
+.fk-part-details__options { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.fk-part-details__option { border: 1px solid #5b4a8a; background: #221d33; color: #ece6ff; border-radius: 999px; font-size: 0.8rem; padding: 0.25rem 0.7rem; cursor: pointer; &:hover, &:focus-visible { border-color: #9b5cff; } &--selected { background: #6b3fd1; border-color: #b28cff; } }
+.fk-part-details__swatches { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.fk-part-details__swatch { display: inline-block; width: 1.6rem; height: 1.6rem; border-radius: 50%; border: 2px solid #3b3354; padding: 0; cursor: pointer; &--selected { border-color: #ffffff; box-shadow: 0 0 0 2px #9b5cff; } }
+.fk-part-details--compact .fk-part-details__swatch { width: 1.1rem; height: 1.1rem; cursor: default; }
+.fk-part-details__install { background: #6b3fd1; border-color: #9b5cff; color: #fff; &:hover, &:focus-visible { background: #7d50e6; color: #fff; } }
