@@ -1,11 +1,6 @@
 {
   "name": "backend",
   "version": "1.0.0",
-  "description": "",
-  "main": "dist/index.js",
-  "directories": {
-    "test": "tests"
-  },
   "scripts": {
     "dev": "ts-node src/index.ts",
     "build": "tsc",
@@ -14,9 +9,6 @@
     "lint": "eslint \"src/**/*.ts\" --max-warnings 0",
     "format": "prettier --write \"src/**/*.ts\""
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "type": "commonjs",
   "dependencies": {
     "cors": "^2.8.6",
