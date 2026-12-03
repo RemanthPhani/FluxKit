@@ -13,6 +13,7 @@ export class ZombieScreamingComponent implements OnChanges, OnDestroy {
   @Input() isScreaming: boolean = false;
   @Input() displayDurationMs: number = 900;
   @Output() readonly screamComplete = new EventEmitter<ScreamEvent>();
+
   readonly active = signal(false);
   private dismissTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -28,5 +29,7 @@ export class ZombieScreamingComponent implements OnChanges, OnDestroy {
     }
   }
 
-  ngOnDestroy(): void { if (this.dismissTimer !== null) clearTimeout(this.dismissTimer); }
+  ngOnDestroy(): void {
+    if (this.dismissTimer !== null) clearTimeout(this.dismissTimer);
+  }
 }

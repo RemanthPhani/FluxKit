@@ -1,4 +1,11 @@
 :host { position: fixed; inset: 0; z-index: 500; pointer-events: none; user-select: none; }
-.fk-shooting__crosshair { position: absolute; top: 50%; left: 50%; width: 32px; height: 32px; transform: translate(-50%, -50%); &--firing .fk-shooting__arm { background: rgba(255, 220, 60, 0.95); } &--firing .fk-shooting__dot { background: rgba(255, 220, 60, 0.95); transform: translate(-50%, -50%) scale(2.4); } }
-.fk-shooting__arm { position: absolute; background: rgba(255, 255, 255, 0.88); border-radius: 1px; transition: background 0.07s ease; &--top { width: 2px; height: 10px; top: 0; left: 50%; transform: translateX(-50%); } &--bottom { width: 2px; height: 10px; bottom: 0; left: 50%; transform: translateX(-50%); } &--left { height: 2px; width: 10px; left: 0; top: 50%; transform: translateY(-50%); } &--right { height: 2px; width: 10px; right: 0; top: 50%; transform: translateY(-50%); } }
-.fk-shooting__dot { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: rgba(255, 255, 255, 0.95); top: 50%; left: 50%; transform: translate(-50%, -50%); transition: transform 0.07s ease, background 0.07s ease; }
+.fk-shooting__crosshair { position: absolute; top: 50%; left: 50%; width: 32px; height: 32px; transform: translate(-50%, -50%); }
+.fk-shooting__crosshair--firing .fk-shooting__arm { background: rgba(255,220,60,0.95); box-shadow: 0 0 6px rgba(255,200,0,0.8); }
+.fk-shooting__crosshair--firing .fk-shooting__dot { background: rgba(255,220,60,0.95); box-shadow: 0 0 10px rgba(255,200,0,0.9); transform: translate(-50%, -50%) scale(2.4); }
+$arm-length: 10px; $arm-thick: 2px;
+.fk-shooting__arm { position: absolute; background: rgba(255,255,255,0.88); border-radius: 1px; transition: background 0.07s ease, box-shadow 0.07s ease; }
+.fk-shooting__arm--top { width: $arm-thick; height: $arm-length; top: 0; left: 50%; transform: translateX(-50%); }
+.fk-shooting__arm--bottom { width: $arm-thick; height: $arm-length; bottom: 0; left: 50%; transform: translateX(-50%); }
+.fk-shooting__arm--left { height: $arm-thick; width: $arm-length; left: 0; top: 50%; transform: translateY(-50%); }
+.fk-shooting__arm--right { height: $arm-thick; width: $arm-length; right: 0; top: 50%; transform: translateY(-50%); }
+.fk-shooting__dot { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: rgba(255,255,255,0.95); top: 50%; left: 50%; transform: translate(-50%, -50%); transition: transform 0.07s ease, background 0.07s ease, box-shadow 0.07s ease; }

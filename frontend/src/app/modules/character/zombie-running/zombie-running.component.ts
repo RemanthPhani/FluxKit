@@ -16,6 +16,7 @@ export class ZombieRunningComponent implements OnChanges {
 
   readonly count = signal(0);
   readonly max = signal(3);
+
   readonly dangerLevel = computed<DangerLevel>(() => {
     const c = this.count();
     if (c === 0) return 'clear';
@@ -24,7 +25,9 @@ export class ZombieRunningComponent implements OnChanges {
     if (ratio >= 0.33 || c >= 2) return 'danger';
     return 'caution';
   });
+
   readonly hasThreats = computed(() => this.count() > 0);
+
   readonly levelLabel = computed(() => {
     switch (this.dangerLevel()) {
       case 'critical': return '⚠ CRITICAL';
@@ -33,12 +36,16 @@ export class ZombieRunningComponent implements OnChanges {
       default: return '✓ CLEAR';
     }
   });
+
   private lastLevel: DangerLevel = 'clear';
 
   ngOnChanges(): void {
     this.count.set(Math.max(0, this.zombieCount));
     this.max.set(Math.max(1, this.maxZombies));
     const next = this.dangerLevel();
-    if (next !== this.lastLevel) { this.lastLevel = next; this.dangerLevelChanged.emit({ level: next, zombieCount: this.zombieCount }); }
+    if (next !== this.lastLevel) {
+      this.lastLevel = next;
+      this.dangerLevelChanged.emit({ level: next, zombieCount: this.zombieCount });
+    }
   }
 }

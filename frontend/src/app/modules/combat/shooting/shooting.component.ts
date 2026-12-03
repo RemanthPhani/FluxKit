@@ -15,6 +15,7 @@ export class ShootingComponent implements OnInit, OnDestroy {
   @Output() readonly fired = new EventEmitter<void>();
   @Output() readonly hit = new EventEmitter<HitEvent>();
   @Output() readonly miss = new EventEmitter<void>();
+
   readonly isFiring = signal(false);
   private lastFireTime = 0;
   private flashTimer: ReturnType<typeof setTimeout> | null = null;

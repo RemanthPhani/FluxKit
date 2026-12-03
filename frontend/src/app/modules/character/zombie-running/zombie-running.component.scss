@@ -1,7 +1,13 @@
-:host { position: fixed; top: 1rem; left: 1rem; z-index: 500; pointer-events: none; }
-.fk-zombie-running { display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.75rem; background: rgba(0,0,0,0.6); border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); color: #fff; font-size: 0.75rem; }
-.fk-zombie-running__ring { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.3); }
-.fk-zombie-running__ring--pulse { animation: fk-zr-pulse 0.8s ease-in-out infinite alternate; }
-.fk-zombie-running__info { display: flex; flex-direction: column; }
-.fk-zombie-running__count { font-weight: 700; font-size: 1rem; }
-@keyframes fk-zr-pulse { to { transform: scale(1.1); } }
+:host { position: fixed; top: 1rem; left: 1.25rem; z-index: 500; pointer-events: none; user-select: none; }
+.fk-zombie-running { display: flex; align-items: center; gap: 0.5rem; background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 0.4rem 0.8rem 0.4rem 0.5rem; backdrop-filter: blur(4px); transition: border-color 0.3s ease; }
+.fk-zombie-running--caution { border-color: rgba(255,200,50,0.6); }
+.fk-zombie-running--danger { border-color: rgba(255,100,30,0.7); }
+.fk-zombie-running--critical { border-color: rgba(220,20,20,0.85); }
+.fk-zombie-running--clear { border-color: rgba(80,220,130,0.5); }
+.fk-zombie-running__ring { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.4); border: 2px solid rgba(255,255,255,0.2); font-size: 1rem; transition: border-color 0.3s; }
+.fk-zombie-running__ring--pulse { animation: fk-zr-pulse 1.2s ease-in-out infinite; }
+.fk-zombie-running__info { display: flex; flex-direction: column; line-height: 1.2; }
+.fk-zombie-running__count { font-size: 1.1rem; font-weight: 800; color: rgba(255,255,255,0.95); }
+.fk-zombie-running__label { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+@keyframes fk-zr-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(220,20,20,0); } 50% { box-shadow: 0 0 0 6px rgba(220,20,20,0.35); } }
+@media (prefers-reduced-motion: reduce) { :host * { animation: none !important; } }
