@@ -1,0 +1,122 @@
+<canvas #c class="fk-fps__canvas"></canvas>
+
+@if (showClickPrompt()) {
+  <div class="fk-fps__prompt" (click)="requestPointerLock()">
+    <div class="fk-fps__prompt-box">
+      <div class="fk-fps__prompt-icon">&#128128;</div>
+      <h2>ANTIVIRUS QUEST</h2>
+      <p><strong>Click anywhere to start</strong></p>
+    </div>
+  </div>
+}
+
+@if (isLoading()) {
+  <div class="fk-fps__loading">
+    <div class="fk-fps__spinner"></div>
+    <p>Loading 3D models...</p>
+  </div>
+}
+
+@if (!showClickPrompt() && !isLoading() && playerHp() > 0) {
+  <div class="fk-fps__topbar">
+    <div class="fk-fps__hp-block">
+      <span class="fk-fps__icon">&#10084;</span>
+      <div class="fk-fps__hp-track"><div class="fk-fps__hp-fill" [style.width.%]="playerHp()" [class.fk-fps__hp-fill--low]="playerHp() < 30"></div></div>
+      <span class="fk-fps__val">{{ playerHp() }}</span>
+    </div>
+    <div class="fk-fps__key-block"><span class="fk-fps__icon">&#128273;</span><span class="fk-fps__val">{{ keysCollected() }} / {{ keysTotal() }}</span></div>
+    <div class="fk-fps__ammo-block">
+      @if (isReloading()) { <span class="fk-fps__reload-txt">RELOADING...</span> }
+      @else if (ammo() === 0) { <span class="fk-fps__reload-hint">[R] Reload</span> }
+      @else { <span class="fk-fps__icon">&#128296;</span><span class="fk-fps__val">{{ ammo() }}</span> }
+    </div>
+  </div>
+  @if (!puzzleOpen()) { <div class="fk-fps__crosshair">+</div> }
+  <div class="fk-fps__controls-panel">
+    <div class="fk-fps__ctrl"><kbd>WASD</kbd> Move</div>
+    <div class="fk-fps__ctrl"><kbd>Mouse</kbd> Aim</div>
+    <div class="fk-fps__ctrl"><kbd>Click</kbd> Shoot</div>
+    <div class="fk-fps__ctrl"><kbd>R</kbd> Reload</div>
+    <div class="fk-fps__ctrl"><kbd>Shift</kbd> Sprint</div>
+    <div class="fk-fps__ctrl"><kbd>Esc</kbd> Pause</div>
+  </div>
+}
+
+@if (puzzleOpen()) {
+  <div class="fk-fps__puzzle">
+    <div class="fk-fps__puzzle-card">
+      <div class="fk-fps__puzzle-header">
+        <span class="fk-fps__puzzle-title">&#128273; KEY FOUND \u2014 Solve to Collect!</span>
+        <div class="fk-fps__puzzle-timer-bar"><div class="fk-fps__puzzle-timer-fill" [style.width.%]="(puzzleTimer() / 30) * 100" [class.fk-fps__puzzle-timer-fill--urgent]="puzzleTimer() < 10"></div></div>
+        <span class="fk-fps__puzzle-timer-num" [class.fk-fps__puzzle-timer-urgent]="puzzleTimer() < 10">
+          {{ puzzleTimerDisplay() }}s
+          @if (!zombiesFrozen()) { <span class="fk-fps__puzzle-warning"> &#9888; ZOMBIES ACTIVE!</span> }
+          @else { <span class="fk-fps__puzzle-frozen"> &#10052; Zombies frozen</span> }
+        </span>
+      </div>
+      <p class="fk-fps__puzzle-hint">Spell the keyword using the letters below:</p>
+      <div class="fk-fps__puzzle-answer">
+        @for (ch of playerAnswer().split(''); track $index) { <span class="fk-fps__puzzle-answer-tile">{{ ch }}</span> }
+        @for (empty of getEmptySlots(); track $index) { <span class="fk-fps__puzzle-answer-tile fk-fps__puzzle-answer-tile--empty">_</span> }
+      </div>
+      <div class="fk-fps__puzzle-letters">
+        @for (tile of puzzleLetters(); track tile.uid) {
+          <button class="fk-fps__puzzle-tile" [class.fk-fps__puzzle-tile--used]="tile.used" [disabled]="tile.used" type="button" (click)="typeLetter(tile.uid)">{{ tile.char }}</button>
+        }
+      </div>
+      <div class="fk-fps__puzzle-actions">
+        <button class="fk-fps__puzzle-backspace" type="button" (click)="removeLetter()">&#9003; Backspace</button>
+        <span class="fk-fps__puzzle-hint-key">@if (!hintUsed()) { <kbd>Tab</kbd> for Hint } @else { &#128161; Hint Used }</span>
+      </div>
+      @if (showHint()) { <div class="fk-fps__puzzle-reveal">&#128273; The word is: <strong>{{ puzzleWord() }}</strong></div> }
+    </div>
+  </div>
+}
+
+@if (finalBoxVisible() && !sentencePuzzleOpen()) { <div class="fk-fps__terminal-guide">&#8681; SYNTHESIZE THE ANTIVIRUS \u2014 Find the glowing terminal in the center!</div> }
+
+@if (sentencePuzzleOpen()) {
+  <div class="fk-fps__puzzle">
+    <div class="fk-fps__puzzle-card fk-fps__puzzle-card--wide">
+      <div class="fk-fps__puzzle-header">
+        <span class="fk-fps__puzzle-title">&#127381; SYNTHESIZE ANTIVIRUS \u2014 Arrange the words!</span>
+        <div class="fk-fps__puzzle-timer-bar"><div class="fk-fps__puzzle-timer-fill" [style.width.%]="(puzzleTimer() / 45) * 100" [class.fk-fps__puzzle-timer-fill--urgent]="puzzleTimer() < 10"></div></div>
+        <span class="fk-fps__puzzle-timer-num" [class.fk-fps__puzzle-timer-urgent]="puzzleTimer() < 10">
+          {{ puzzleTimerDisplay() }}s
+          @if (!zombiesFrozen()) { <span class="fk-fps__puzzle-warning"> &#9888; ZOMBIES ACTIVE!</span> }
+          @else { <span class="fk-fps__puzzle-frozen"> &#10052; Zombies frozen</span> }
+        </span>
+      </div>
+      <p class="fk-fps__puzzle-hint">Press <kbd>1</kbd>-<kbd>9</kbd> to pick words \u2022 <kbd>Backspace</kbd> to undo \u2022 <kbd>Tab</kbd> for hint</p>
+      <div class="fk-fps__sentence-answer">
+        @for (w of sentenceAnswer(); track w; let i = $index) { <span class="fk-fps__sentence-word">{{ w }}</span> }
+        @for (empty of getSentenceSlots(); track empty; let i = $index) { <span class="fk-fps__sentence-word fk-fps__sentence-word--empty">___</span> }
+      </div>
+      <div class="fk-fps__sentence-tiles">
+        @for (tile of sentenceWords(); track tile.uid; let idx = $index) {
+          <span class="fk-fps__sentence-tile" [class.fk-fps__sentence-tile--used]="tile.chosen"><span class="fk-fps__sentence-num">{{ idx + 1 }}</span> {{ tile.word }}</span>
+        }
+      </div>
+      @if (sentenceHintVisible()) { <div class="fk-fps__puzzle-reveal">&#128161; Sentence: <strong>{{ sentenceCorrect.join(' ') }}</strong></div> }
+      <div class="fk-fps__puzzle-hint-key">@if (!sentenceHintUsed()) { <kbd>Tab</kbd> for Hint } @else { &#128161; Hint Used }</div>
+    </div>
+  </div>
+}
+
+@if (isPaused() && !showClickPrompt() && !isLoading()) {
+  <div class="fk-fps__overlay fk-fps__overlay--paused">
+    <h1>&#9646;&#9646; PAUSED</h1>
+    <p>Press Escape or click below to resume</p>
+    <button class="fk-fps__action-btn" type="button" (click)="resumeGame()">&#9654; Resume</button>
+    <button class="fk-fps__action-btn fk-fps__action-btn--exit" type="button" (click)="exitLevel()">&#8617; Exit</button>
+  </div>
+}
+
+@if (playerHp() <= 0) {
+  <div class="fk-fps__overlay fk-fps__overlay--dead">
+    <div class="fk-fps__skull">&#128128;</div>
+    <h1>YOU DIED</h1>
+    <p class="fk-fps__death-stats">Keys collected: {{ keysCollected() }} / {{ keysTotal() }}</p>
+    <button class="fk-fps__action-btn fk-fps__action-btn--tryagain" type="button" (click)="restartGame()">&#8635; Try Again</button>
+  </div>
+}
