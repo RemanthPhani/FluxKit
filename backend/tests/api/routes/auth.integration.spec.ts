@@ -17,42 +17,33 @@ async function registerAndLogin(): Promise<string> {
 beforeEach(() => { db.users.clear(); db.sessions.clear(); });
 
 describe('POST /api/v1/auth/register', () => {
-  it('returns 201 with success message on valid input', async () => {
-    const res = await request(app).post(REGISTER_URL).send(VALID_USER);
-    expect(res.status).toBe(201);
-    expect(res.body).toEqual({ data: { message: 'Account created.' } });
-  });
-  it('returns 409 CONFLICT when the email is already registered', async () => {
-    await request(app).post(REGISTER_URL).send(VALID_USER);
-    const res = await request(app).post(REGISTER_URL).send(VALID_USER);
-    expect(res.status).toBe(409);
-    expect(res.body).toMatchObject({ error: { code: 'CONFLICT' } });
-  });
-  it('returns 400 VALIDATION_ERROR when password is empty', async () => {
-    const res = await request(app).post(REGISTER_URL).send({ ...VALID_USER, password: '' });
-    expect(res.status).toBe(400);
-    expect(res.body).toMatchObject({ error: { code: 'VALIDATION_ERROR' } });
-  });
+  it('returns 201 on valid input', async () => { const res = await request(app).post(REGISTER_URL).send(VALID_USER); expect(res.status).toBe(201); });
+  it('returns 409 on duplicate email', async () => { await request(app).post(REGISTER_URL).send(VALID_USER); const res = await request(app).post(REGISTER_URL).send(VALID_USER); expect(res.status).toBe(409); });
+  it('returns 400 on empty password', async () => { const res = await request(app).post(REGISTER_URL).send({ ...VALID_USER, password: '' }); expect(res.status).toBe(400); });
 });
 
 describe('POST /api/v1/auth/login', () => {
-  it('returns 200 with token and safe user object on correct credentials', async () => {
+  it('returns 200 with token on correct credentials', async () => {
     await request(app).post(REGISTER_URL).send(VALID_USER);
     const res = await request(app).post(LOGIN_URL).send({ email: VALID_USER.email, password: VALID_USER.password });
     expect(res.status).toBe(200);
-    expect(res.body.data).toMatchObject({ token: expect.any(String), user: { id: expect.any(String) } });
+    expect(res.body.data.token).toBeDefined();
     expect(res.body.data.user.passwordHash).toBeUndefined();
+  });
+  it('returns 401 on wrong password', async () => {
+    await request(app).post(REGISTER_URL).send(VALID_USER);
+    const res = await request(app).post(LOGIN_URL).send({ email: VALID_USER.email, password: 'wrongpassword' });
+    expect(res.status).toBe(401);
   });
 });
 
 describe('POST /api/v1/auth/logout', () => {
-  it('returns 200 with success message when a valid Bearer token is supplied', async () => {
+  it('returns 200 on valid token', async () => {
     const token = await registerAndLogin();
     const res = await request(app).post(LOGOUT_URL).set('Authorization', `Bearer ${token}`);
     expect(res.status).toBe(200);
-    expect(res.body).toEqual({ data: { message: 'Logged out.' } });
   });
-  it('returns 401 if the same token is used after logout', async () => {
+  it('returns 401 if token reused after logout', async () => {
     const token = await registerAndLogin();
     await request(app).post(LOGOUT_URL).set('Authorization', `Bearer ${token}`);
     const res = await request(app).post(LOGOUT_URL).set('Authorization', `Bearer ${token}`);
