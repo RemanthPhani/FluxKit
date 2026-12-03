@@ -3,9 +3,7 @@ import { AppError } from '../../utils/errors';
 import { formatError } from '../../utils/response';
 
 export const errorMiddleware: ErrorRequestHandler = (
-  err: unknown,
-  _req,
-  res,
+  err: unknown, _req, res,
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   _next,
 ): void => {
