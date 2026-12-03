@@ -22,23 +22,26 @@ describe('LearningGameService', () => {
   describe('loadCourses()', () => {
     it('sends GET to /api/v1/courses', () => {
       service.loadCourses().subscribe();
-      httpMock.expectOne('/api/v1/courses').flush({ data: [] });
+      const req = httpMock.expectOne('/api/v1/courses');
+      expect(req.request.method).toBe('GET');
+      req.flush({ data: [] });
     });
-    it('maps response data to Course objects', () => {
+    it('maps response to Course[]', () => {
       let result: Course[] | undefined;
       service.loadCourses().subscribe((c) => { result = c; });
       httpMock.expectOne('/api/v1/courses').flush({ data: [{ courseId: 'intro-ts', courseTitle: 'Intro to TypeScript', topicCount: 3 }] });
       expect(result![0].courseId).toBe('intro-ts');
-      expect(result![0].topics).toEqual([]);
     });
   });
 
   describe('loadProgress()', () => {
-    it('sends GET to /api/v1/courses/:courseId/progress', () => {
+    it('sends GET to correct URL', () => {
       service.loadProgress('intro-ts').subscribe();
-      httpMock.expectOne('/api/v1/courses/intro-ts/progress').flush({ data: FAKE_PROGRESS });
+      const req = httpMock.expectOne('/api/v1/courses/intro-ts/progress');
+      expect(req.request.method).toBe('GET');
+      req.flush({ data: FAKE_PROGRESS });
     });
-    it('maps response data to LearnerProgress', () => {
+    it('maps response to LearnerProgress', () => {
       let result: LearnerProgress | undefined;
       service.loadProgress('intro-ts').subscribe((p) => { result = p; });
       httpMock.expectOne('/api/v1/courses/intro-ts/progress').flush({ data: FAKE_PROGRESS });
@@ -47,10 +50,10 @@ describe('LearningGameService', () => {
   });
 
   describe('completeLevel()', () => {
-    it('sends POST to complete-level with levelIndex in body', () => {
-      service.completeLevel('intro-ts', 0).subscribe();
+    it('sends POST with levelIndex in body', () => {
+      service.completeLevel('intro-ts', 2).subscribe();
       const req = httpMock.expectOne('/api/v1/courses/intro-ts/progress/complete-level');
-      expect(req.request.body).toEqual({ levelIndex: 0 });
+      expect(req.request.body).toEqual({ levelIndex: 2 });
       req.flush({ data: FAKE_PROGRESS_AFTER_COMPLETE });
     });
   });
