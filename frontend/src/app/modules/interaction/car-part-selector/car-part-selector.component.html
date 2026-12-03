@@ -4,7 +4,9 @@
       <h3 class="fk-part-title">{{ part.partName }}</h3>
       <div class="fk-style-list" role="listbox" [attr.aria-label]="part.partName + ' styles'">
         @for (styleType of part.styleTypes; track styleType.styleId) {
-          <button class="fk-style-item" role="option" [attr.aria-selected]="isStyleSelected(part.partName, styleType.styleId)" [class.fk-style-item--selected]="isStyleSelected(part.partName, styleType.styleId)" [fkDraggable]="buildDragPayload(part, styleType)" (click)="selectStyle(part.partName, styleType.styleId)" type="button" [attr.aria-label]="styleType.styleName + ' style for ' + part.partName">{{ styleType.styleName }}</button>
+          <button class="fk-style-item" role="option" [attr.aria-selected]="isStyleSelected(part.partName, styleType.styleId)" [class.fk-style-item--selected]="isStyleSelected(part.partName, styleType.styleId)" [fkDraggable]="buildDragPayload(part, styleType)" (click)="selectStyle(part.partName, styleType.styleId)" type="button" [attr.aria-label]="styleType.styleName + ' style for ' + part.partName">
+            {{ styleType.styleName }}
+          </button>
         }
       </div>
       <div class="fk-color-swatches" role="listbox" [attr.aria-label]="part.partName + ' colors'">

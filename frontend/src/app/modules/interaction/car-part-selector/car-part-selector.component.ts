@@ -18,6 +18,7 @@ export class CarPartSelectorComponent implements OnInit {
   @Input({ required: true }) vehicleConfig!: VehicleConfig;
   @Output() readonly styleSelected = new EventEmitter<StyleSelectionEvent>();
   @Output() readonly colorSelected = new EventEmitter<ColorSelectionEvent>();
+
   readonly selections = new Map<string, PartSelection>();
 
   ngOnInit(): void { this.initSelections(); }
@@ -29,8 +30,7 @@ export class CarPartSelectorComponent implements OnInit {
   getColorsForPart(part: VehiclePart): readonly string[] {
     const sel = this.selections.get(part.partName);
     if (!sel) return part.styleTypes[0]?.colors ?? [];
-    const found = part.styleTypes.find((s) => s.styleId === sel.styleId);
-    return found?.colors ?? [];
+    return part.styleTypes.find((s) => s.styleId === sel.styleId)?.colors ?? [];
   }
 
   getSelectedStyleId(partName: string): string { return this.selections.get(partName)?.styleId ?? ''; }
