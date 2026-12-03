@@ -1,0 +1,7 @@
+:host { display: block; }
+.fk-loader { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; background-color: rgba(0, 0, 0, 0.6); backdrop-filter: blur(2px); }
+.fk-loader__content { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
+.fk-loader__message { margin: 0; color: #fff; font-size: 1rem; font-weight: 500; text-align: center; max-width: 280px; }
+.fk-spinner { width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; }
+.fk-spinner__ring { width: 100%; height: 100%; border-radius: 50%; border: 5px solid rgba(255, 255, 255, 0.2); border-top-color: #fff; animation: fk-spin 0.8s linear infinite; }
+@keyframes fk-spin { to { transform: rotate(360deg); } }

@@ -1,0 +1,7 @@
+:host { position: fixed; inset: 0; z-index: 800; pointer-events: none; }
+.fk-zombie-screaming { position: absolute; inset: 0; }
+.fk-zombie-screaming__edges { position: absolute; inset: 0; box-shadow: inset 0 0 80px 40px rgba(200, 0, 0, 0.5); animation: fk-scream-flash 0.15s ease-in-out infinite alternate; }
+.fk-zombie-screaming__alert { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 0.5rem; font-family: 'Creepster', fantasy; font-size: clamp(2rem, 6vw, 4rem); color: #ff2020; text-shadow: 0 0 20px rgba(255, 30, 30, 0.9); animation: fk-scream-shake 0.1s linear infinite; }
+@keyframes fk-scream-flash { to { box-shadow: inset 0 0 120px 60px rgba(220, 0, 0, 0.7); } }
+@keyframes fk-scream-shake { 0%, 100% { transform: translate(calc(-50% - 2px), -50%); } 50% { transform: translate(calc(-50% + 2px), -50%); } }
+@media (prefers-reduced-motion: reduce) { .fk-zombie-screaming__edges, .fk-zombie-screaming__alert { animation: none !important; } }

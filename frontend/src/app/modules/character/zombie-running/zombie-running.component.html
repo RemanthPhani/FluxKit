@@ -1,0 +1,9 @@
+<div class="fk-zombie-running" [class.fk-zombie-running--clear]="dangerLevel() === 'clear'" [class.fk-zombie-running--caution]="dangerLevel() === 'caution'" [class.fk-zombie-running--danger]="dangerLevel() === 'danger'" [class.fk-zombie-running--critical]="dangerLevel() === 'critical'" aria-hidden="true">
+  <div class="fk-zombie-running__ring" [class.fk-zombie-running__ring--pulse]="hasThreats()">
+    <span class="fk-zombie-running__icon">&#129503;</span>
+  </div>
+  <div class="fk-zombie-running__info">
+    <span class="fk-zombie-running__count">{{ count() }}</span>
+    <span class="fk-zombie-running__label">{{ levelLabel() }}</span>
+  </div>
+</div>

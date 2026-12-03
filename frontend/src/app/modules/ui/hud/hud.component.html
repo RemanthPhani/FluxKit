@@ -1,0 +1,15 @@
+<header class="fk-hud" aria-label="Game HUD">
+  <div class="fk-hud__section fk-hud__health" aria-label="Player health">
+    <span class="fk-hud__label">HP</span>
+    <div class="fk-health-bar" role="progressbar" [attr.aria-valuenow]="health" [attr.aria-valuemin]="0" [attr.aria-valuemax]="maxHealth" [attr.aria-label]="'Health: ' + health + ' of ' + maxHealth">
+      <div class="fk-health-bar__fill" [class.fk-health-bar__fill--high]="healthPercent > 50" [class.fk-health-bar__fill--medium]="healthPercent > 25 && healthPercent <= 50" [class.fk-health-bar__fill--low]="healthPercent <= 25" [style.width.%]="healthPercent"></div>
+    </div>
+    <span class="fk-hud__health-value" aria-live="polite">{{ health }} / {{ maxHealth }}</span>
+  </div>
+  <div class="fk-hud__section fk-hud__keys">
+    <span class="fk-hud__key-count" aria-live="polite">Keys: {{ keyCount }}/{{ totalKeys }}</span>
+  </div>
+  <div class="fk-hud__section fk-hud__score">
+    <span class="fk-hud__score-value" aria-live="polite">Score: {{ score }}</span>
+  </div>
+</header>

@@ -1,0 +1,15 @@
+<div class="fk-man-running" aria-hidden="true">
+  <span class="fk-man-running__status" [class.fk-man-running__status--active]="isMoving">
+    {{ isMoving ? '&#9654; Running' : 'Idle' }}
+  </span>
+  <div class="fk-man-running__pad">
+    <div class="fk-man-running__row fk-man-running__row--top">
+      <div class="fk-man-running__key" [class.fk-man-running__key--active]="direction().forward">W</div>
+    </div>
+    <div class="fk-man-running__row">
+      <div class="fk-man-running__key" [class.fk-man-running__key--active]="direction().left">A</div>
+      <div class="fk-man-running__key" [class.fk-man-running__key--active]="direction().backward">S</div>
+      <div class="fk-man-running__key" [class.fk-man-running__key--active]="direction().right">D</div>
+    </div>
+  </div>
+</div>
