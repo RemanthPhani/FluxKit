@@ -1,5 +1,15 @@
+<!-- AntivirusQuestComponent template -->
 <div class="fk-antivirus-quest" role="main" aria-label="Antivirus Quest gameplay">
-  <fk-threejs-game class="fk-antivirus-quest__game" [class.fk-antivirus-quest__game--hidden]="showStoryIntro() || showLevelComplete()" [keyWords]="getKeyWords()" [topicSummary]="topicSummary" [levelIndex]="currentLevelIndex" />
+
+  <!-- Three.js game — ALWAYS MOUNTED, just hidden behind overlays. -->
+  <fk-threejs-game
+    class="fk-antivirus-quest__game"
+    [class.fk-antivirus-quest__game--hidden]="showStoryIntro() || showLevelComplete()"
+    [keyWords]="getKeyWords()"
+    [topicSummary]="topicSummary"
+    [levelIndex]="currentLevelIndex"
+  />
+
   @if (!showStoryIntro() && !showLevelComplete()) {
     <fk-man-running [speed]="1" (directionChanged)="onDirectionChanged($event)" />
     <fk-shooting [ammo]="30" [fireRateMs]="250" (fired)="onPlayerFired()" (hit)="onShotHit($event)" (miss)="onShotMiss()" />
@@ -7,10 +17,13 @@
     <fk-zombie-screaming [isScreaming]="isZombieScreaming()" [displayDurationMs]="900" (screamComplete)="onScreamComplete()" />
     <fk-ingredient-picker [ingredients]="ingredientList" [totalCount]="totalKeys()" />
   }
+
   @if (showStoryIntro()) {
     <fk-story-intro [levelIndex]="currentLevelIndex" [topicTitle]="topicTitle" [topicSummary]="topicSummary" (dismissed)="onStoryIntroDismissed()" />
   }
+
   @if (showLevelComplete()) {
     <fk-level-complete [score]="score()" (continued)="onLevelContinued()" />
   }
+
 </div>
