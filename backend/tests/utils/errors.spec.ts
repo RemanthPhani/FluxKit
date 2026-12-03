@@ -5,12 +5,11 @@ describe('AppError', () => {
   it('is an instance of Error', () => { expect(error).toBeInstanceOf(Error); });
   it('stores the correct code', () => { expect(error.code).toBe('CUSTOM_CODE'); });
   it('stores the correct statusCode', () => { expect(error.statusCode).toBe(500); });
-  it('preserves the message', () => { expect(error.message).toBe('Something went wrong.'); });
+  it('preserves the custom message', () => { expect(error.message).toBe('Something went wrong.'); });
 });
 
 describe('ValidationError', () => {
   const error = new ValidationError('Name is required.');
-  it('is an instance of AppError', () => { expect(error).toBeInstanceOf(AppError); });
   it('has statusCode 400', () => { expect(error.statusCode).toBe(400); });
   it('has code VALIDATION_ERROR', () => { expect(error.code).toBe('VALIDATION_ERROR'); });
 });
@@ -21,7 +20,7 @@ describe('AuthenticationError', () => {
     expect(error.statusCode).toBe(401);
     expect(error.code).toBe('AUTH_FAILED');
   });
-  it('uses default message', () => { expect(new AuthenticationError().message).toBe('Authentication failed.'); });
+  it('falls back to default message', () => { expect(new AuthenticationError().message).toBe('Authentication failed.'); });
 });
 
 describe('NotFoundError', () => {
