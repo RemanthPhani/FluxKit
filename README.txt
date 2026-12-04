@@ -30,7 +30,7 @@ completely different websites — switched by editing ONE JSON file.
 Both platforms share:
   - A common authentication system (open-access: name or email, no password)
   - The same in-memory database layer (repository pattern, PostgreSQL-ready)
-  - Three.js 3D engine module
+  - Three.js 3D engine module.
   - Unity WebGL bridge module
   - HUD and Loader UI modules
   - Drag-and-drop interaction module
