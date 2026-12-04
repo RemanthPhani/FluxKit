@@ -30,7 +30,7 @@ completely different websites — switched by editing ONE JSON file.
 Both platforms share:
   - A common authentication system (open-access: name or email, no password)
   - The same in-memory database layer (repository pattern, PostgreSQL-ready)
-  - Three.js 3D engine module.
+  - Three.js 3D engine module
   - Unity WebGL bridge module
   - HUD and Loader UI modules
   - Drag-and-drop interaction module
@@ -85,6 +85,10 @@ FluxKit/
 ├── resources/                Binary assets (3D models, audio, video, Unity builds)
 ├── docs/                     Architecture diagrams and API docs
 │
+├── skeleton/                 ← Foundation docs (Skeleton Crew requirement)
+├── learning-game/            ← App 1 config + runbook (platformType: learning-game)
+├── car-studio/               ← App 2 config + runbook (platformType: vehicle-platform)
+│
 ├── start-backend.bat / .sh   Start the backend server
 ├── start-frontend.bat / .sh  Start the frontend dev server
 ├── stop-backend.bat / .sh    Stop the backend server
@@ -130,6 +134,11 @@ FluxKit/
   Edit this one file to switch between the two platforms:
 
     frontend/public/assets/config/platform.config.json
+
+  Or copy the ready-made config from the app folders:
+
+    learning-game/platform.config.json   → runs the Learning Game Platform
+    car-studio/platform.config.json      → runs the Vehicle Design Studio
 
   Learning Game Platform (Halloween-themed):
     {
@@ -445,3 +454,10 @@ FluxKit/
 ================================================================================
   FluxKit Skeleton — Kiroween 2026
 ================================================================================
+
+  License: MIT — see LICENSE file
+  GitHub:  https://github.com/RemanthPhani/FluxKit
+
+  Skeleton folder:      /skeleton/
+  App 1 (Learning):     /learning-game/
+  App 2 (Car Studio):   /car-studio/
